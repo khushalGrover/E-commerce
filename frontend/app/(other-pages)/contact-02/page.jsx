@@ -1,20 +1,20 @@
 import Footer1 from "@/components/footers/Footer1";
-import Header2 from "@/components/headers/Header2";
+import Header1 from "@/components/headers/Header1";
 import Topbar6 from "@/components/headers/Topbar6";
 import Contact3 from "@/components/otherPages/Contact3";
 import StoreLocations3 from "@/components/otherPages/StoreLocations3";
 import React from "react";
 import Link from "next/link";
 export const metadata = {
-  title: "Countact 02 || CURVE & COMFY",
-  description: "CURVE & COMFY",
+  title: "Countact 02 || Modave - Multipurpose React Nextjs eCommerce Template",
+  description: "Modave - Multipurpose React Nextjs eCommerce Template",
 };
 
 export default function ContactPage2() {
   return (
     <>
       <Topbar6 bgColor="bg-main" />
-      <Header2 />
+      <Header1 />
       <div
         className="page-title"
         style={{ backgroundImage: "url(/images/section/page-title.jpg)" }}

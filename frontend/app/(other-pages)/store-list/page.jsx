@@ -1,19 +1,19 @@
 import Footer1 from "@/components/footers/Footer1";
-import Header2 from "@/components/headers/Header2";
+import Header1 from "@/components/headers/Header1";
 import Topbar6 from "@/components/headers/Topbar6";
 import StoreLocations1 from "@/components/otherPages/StoreLocations1";
 import React from "react";
 import Link from "next/link";
 export const metadata = {
-  title: "Store List || CURVE & COMFY",
-  description: "CURVE & COMFY",
+  title: "Store List || Modave - Multipurpose React Nextjs eCommerce Template",
+  description: "Modave - Multipurpose React Nextjs eCommerce Template",
 };
 
 export default function StorelistPage() {
   return (
     <>
       <Topbar6 bgColor="bg-main" />
-      <Header2 />
+      <Header1 />
       <div
         className="page-title"
         style={{ backgroundImage: "url(/images/section/page-title.jpg)" }}

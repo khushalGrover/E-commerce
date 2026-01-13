@@ -9,22 +9,22 @@ export const socialLinks = [
 
 export const footerLinks = [
   {
-    heading: "Collections",
+    heading: "Infomation",
     items: [
-      { label: "Sofas", href: "/about-us", isLink: true },
-      { label: "Beds", href: "#", isLink: false },
-      { label: "Dinning Tables", href: "#", isLink: false },
-      { label: "Cabinets", href: "/contact", isLink: true },
-      { label: "Bookshelves", href: "#", isLink: false },
-      { label: "Tv Units", href: "/my-account", isLink: true },
+      { label: "About Us", href: "/about-us", isLink: true },
+      { label: "Our Stories", href: "#", isLink: false },
+      { label: "Size Guide", href: "#", isLink: false },
+      { label: "Contact us", href: "/contact", isLink: true },
+      { label: "Career", href: "#", isLink: false },
+      { label: "My Account", href: "/my-account", isLink: true },
     ],
   },
   {
     heading: "Customer Services",
     items: [
-      { label: "Grievances", href: "/grievances", isLink: true },
-      { label: "Return & Refund", href: "/return-refund", isLink: true },
-      { label: "Privacy Policy", href: "/privacy-policy", isLink: true },
+      { label: "Shipping", href: "#", isLink: false },
+      { label: "Return & Refund", href: "#", isLink: false },
+      { label: "Privacy Policy", href: "#", isLink: false },
       { label: "Terms & Conditions", href: "/term-of-use", isLink: true },
       { label: "Orders FAQs", href: "/FAQs", isLink: true },
       { label: "My Wishlist", href: "/wish-list", isLink: true },

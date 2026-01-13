@@ -66,15 +66,17 @@ export default function DropdownFilter({ allProps, setIsDDActive }) {
               <span
                 key={index}
                 onClick={() => allProps.setSize(size)}
-                className={`size-item size-check ${allProps.size === size ? "active" : ""
-                  }`}
+                className={`size-item size-check ${
+                  allProps.size === size ? "active" : ""
+                }`}
               >
                 {size}
               </span>
             ))}
             <span
-              className={`size-item size-check free-size ${allProps.size == "Free Size" ? "active" : ""
-                } `}
+              className={`size-item size-check free-size ${
+                allProps.size == "Free Size" ? "active" : ""
+              } `}
               onClick={() => allProps.setSize("Free Size")}
             >
               Free Size
@@ -88,8 +90,9 @@ export default function DropdownFilter({ allProps, setIsDDActive }) {
               <div
                 onClick={() => allProps.setColor(color)}
                 key={index}
-                className={`color-item color-check ${color == allProps.color ? "active" : ""
-                  }`}
+                className={`color-item color-check ${
+                  color == allProps.color ? "active" : ""
+                }`}
               >
                 <span className={`color ${color.className}`} />
                 {color.name}
@@ -120,6 +123,38 @@ export default function DropdownFilter({ allProps, setIsDDActive }) {
                     {
                       productMain.filter((el) => el.inStock == option.value)
                         .length
+                    }
+                    )
+                  </span>
+                </label>
+              </fieldset>
+            ))}
+          </div>
+        </div>
+        <div className="widget-facet facet-fieldset">
+          <h6 className="facet-title">Brands</h6>
+          <div className="box-fieldset-item">
+            {brands.map((brand, index) => (
+              <fieldset
+                key={index}
+                className="fieldset-item"
+                onClick={() => allProps.setBrands(brand.label)}
+              >
+                <input
+                  type="checkbox"
+                  name="brand"
+                  className="tf-check"
+                  readOnly
+                  checked={allProps.brands.includes(brand.label)}
+                />
+                <label>
+                  {brand.label}{" "}
+                  <span className="count-brand">
+                    ({" "}
+                    {
+                      productMain.filter((el) =>
+                        el.filterBrands.includes(brand.label)
+                      ).length
                     }
                     )
                   </span>

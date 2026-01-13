@@ -1,13 +1,10 @@
 "use client";
-
 import { usePathname } from "next/navigation";
 import "../public/scss/main.scss";
 import "photoswipe/style.css";
 import "react-range-slider-input/dist/style.css";
 import "../public/css/image-compare-viewer.min.css";
-
 import { useEffect, useState } from "react";
-
 import ScrollTop from "@/components/common/ScrollTop";
 import Context from "@/context/Context";
 import CartModal from "@/components/modals/CartModal";
@@ -21,158 +18,129 @@ import SizeGuide from "@/components/modals/SizeGuide";
 import Wishlist from "@/components/modals/Wishlist";
 import DemoModal from "@/components/modals/DemoModal";
 import Categories from "@/components/modals/Categories";
+import RtlToggler from "@/components/common/RtlToggler";
 import AccountSidebar from "@/components/modals/AccountSidebar";
-import { AuthProvider } from "@/context/AuthContext";
-import { ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
-
-import Loader from "@/components/Loader";
 
 export default function RootLayout({ children }) {
   const pathname = usePathname();
-  const [loading, setLoading] = useState(true);
-  const [domReady, setDomReady] = useState(false);
-  const [navReady, setNavReady] = useState(false);
-  const [contentReady, setContentReady] = useState(false);
-
-  // 🔥 REAL PAGE READY LOADER (not timeout-based)
   useEffect(() => {
-    const handleReady = () => {
-      // Give Bootstrap/WOW a tiny moment to finishfgaeg waef weagf
-      setTimeout(() => {
-        setDomReady(true);
-      }, 400);
-    };
-
-    if (document.readyState === "complete") {
-      handleReady();
-    } else {
-      window.addEventListener("load", handleReady);
+    if (typeof window !== "undefined") {
+      // Import the script only on the client side
+      import("bootstrap/dist/js/bootstrap.esm").then(() => {
+        // Module is imported, you can access any exported functionality if
+      });
     }
-
-    return () => window.removeEventListener("load", handleReady);
   }, []);
-
-  // Wait for navbar data to be ready (event-based with fallback)
   useEffect(() => {
-    const onNavReady = () => setNavReady(true);
-    window.addEventListener("nav-ready", onNavReady, { once: true });
-    const t = setTimeout(() => setNavReady(true), 3000);
-    return () => {
-      window.removeEventListener("nav-ready", onNavReady);
-      clearTimeout(t);
-    };
-  }, []);
-
-  // Wait for initial content to be ready (event-based with fallback)
-  useEffect(() => {
-    const onContentReady = () => setContentReady(true);
-    window.addEventListener("content-ready", onContentReady, { once: true });
-    const t = setTimeout(() => setContentReady(true), 2000);
-    return () => {
-      window.removeEventListener("content-ready", onContentReady);
-      clearTimeout(t);
-    };
-  }, []);
-
-  // Close loader when all are ready
-  useEffect(() => {
-    if (domReady && navReady && contentReady) {
-      setLoading(false);
-    }
-  }, [domReady, navReady, contentReady]);
-
-  // ALWAYS RUN BOOTSTRAP JS INIT
-  useEffect(() => {
-    import("bootstrap/dist/js/bootstrap.esm");
-  }, []);
-
-  // HEADER SCROLL BG EFFECT
-  useEffect(() => {
-    const handler = () => {
+    const handleScroll = () => {
       const header = document.querySelector("header");
-      if (!header) return;
-      header.classList.toggle("header-bg", window.scrollY > 100);
-    };
-    window.addEventListener("scroll", handler);
-    return () => window.removeEventListener("scroll", handler);
-  }, []);
-
-  // HEADER HIDE/SHOW ON SCROLL
-  const [scrollDirection, setScrollDirection] = useState("down");
-  useEffect(() => {
-    const lastScrollY = { current: window.scrollY };
-
-    const handler = () => {
-      const y = window.scrollY;
-      if (y > 250) {
-        setScrollDirection(y > lastScrollY.current ? "down" : "up");
+      if (window.scrollY > 100) {
+        header.classList.add("header-bg");
       } else {
+        header.classList.remove("header-bg");
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll);
+
+    // Cleanup function to remove event listener on component unmount
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []); // Empty dependency array means this effect runs once on mount and cleans up on unmount
+
+  const [scrollDirection, setScrollDirection] = useState("down");
+
+  useEffect(() => {
+    setScrollDirection("up");
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+
+      if (currentScrollY > 250) {
+        if (currentScrollY > lastScrollY.current) {
+          // Scrolling down
+          setScrollDirection("down");
+        } else {
+          // Scrolling up
+          setScrollDirection("up");
+        }
+      } else {
+        // Below 250px
         setScrollDirection("down");
       }
-      lastScrollY.current = y;
+
+      lastScrollY.current = currentScrollY;
     };
 
-    window.addEventListener("scroll", handler);
-    return () => window.removeEventListener("scroll", handler);
+    const lastScrollY = { current: window.scrollY };
+
+    // Add scroll event listener
+    window.addEventListener("scroll", handleScroll);
+
+    // Cleanup: remove event listener when component unmounts
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, [pathname]);
+  useEffect(() => {
+    // Close any open modal
+    const bootstrap = require("bootstrap"); // dynamically import bootstrap
+    const modalElements = document.querySelectorAll(".modal.show");
+    modalElements.forEach((modal) => {
+      const modalInstance = bootstrap.Modal.getInstance(modal);
+      if (modalInstance) {
+        modalInstance.hide();
+      }
+    });
+
+    // Close any open offcanvas
+    const offcanvasElements = document.querySelectorAll(".offcanvas.show");
+    offcanvasElements.forEach((offcanvas) => {
+      const offcanvasInstance = bootstrap.Offcanvas.getInstance(offcanvas);
+      if (offcanvasInstance) {
+        offcanvasInstance.hide();
+      }
+    });
+  }, [pathname]); // Runs every time the route changes
 
   useEffect(() => {
     const header = document.querySelector("header");
-    if (header) header.style.top = scrollDirection === "up" ? "0px" : "-185px";
+    if (header) {
+      if (scrollDirection == "up") {
+        header.style.top = "0px";
+      } else {
+        header.style.top = "-185px";
+      }
+    }
   }, [scrollDirection]);
-
-  // CLOSE OPEN MODALS & OFFCANVAS ON ROUTE CHANGE
-  useEffect(() => {
-    const bootstrap = require("bootstrap");
-
-    document.querySelectorAll(".modal.show").forEach((modal) => {
-      const inst = bootstrap.Modal.getInstance(modal);
-      inst?.hide();
-    });
-
-    document.querySelectorAll(".offcanvas.show").forEach((c) => {
-      const inst = bootstrap.Offcanvas.getInstance(c);
-      inst?.hide();
-    });
-  }, [pathname]);
-
-  // WOW ANIMATIONS ON ROUTE CHANGE
   useEffect(() => {
     const WOW = require("@/utlis/wow");
-    new WOW.default({ mobile: false, live: true }).init();
+    const wow = new WOW.default({
+      mobile: false,
+      live: false,
+    });
+    wow.init();
   }, [pathname]);
-
-  // 🔥 Always render app; show loader as overlay until ready
   return (
     <html lang="en">
       <body className="preload-wrapper popup-loader">
-        {loading && (
-          <div className="app-loader-overlay">
-            <Loader />
-          </div>
-        )}
-        <AuthProvider>
-          <Context>
+        <Context>
+          <RtlToggler />
+          <div id="wrapper">{children}</div>
+          <CartModal />
+          <QuickView />
+          <QuickAdd />
+          <Compare />
+          <MobileMenu />
 
-            <div id="wrapper">{children}</div>
-
-            <CartModal />
-            <QuickView />
-            <QuickAdd />
-            <Compare />
-            <MobileMenu />
-            <NewsLetterModal />
-            <SearchModal />
-            <SizeGuide />
-            <Wishlist />
-            <DemoModal />
-            <Categories />
-            <AccountSidebar />
-          </Context>
-
-          <ToastContainer position="bottom-right" />
-        </AuthProvider>
+          <NewsLetterModal />
+          <SearchModal />
+          <SizeGuide />
+          <Wishlist />
+          <DemoModal />
+          <Categories />
+          <AccountSidebar />
+        </Context>
       </body>
     </html>
   );

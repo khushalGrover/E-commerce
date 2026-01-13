@@ -1,4 +1,4 @@
-
+import { productMain } from "@/data/products";
 
 export const initialState = {
   price: [20, 300],
@@ -8,10 +8,10 @@ export const initialState = {
   color: "All",
   size: "All",
   activeFilterOnSale: false,
-  fabrics: [],
-  filtered: [],
+  brands: [],
+  filtered: productMain,
   sortingOption: "Sort by (Default)",
-  sorted: [],
+  sorted: productMain,
   currentPage: 1,
   itemPerPage: 6,
 };
@@ -27,8 +27,8 @@ export function reducer(state, action) {
       return { ...state, size: action.payload };
     case "SET_AVAILABILITY":
       return { ...state, availability: action.payload };
-    case "SET_FABRICS":
-      return { ...state, fabrics: action.payload };
+    case "SET_BRANDS":
+      return { ...state, brands: action.payload };
     case "SET_FILTERED":
       return { ...state, filtered: [...action.payload] };
     case "SET_SORTING_OPTION":
@@ -51,7 +51,7 @@ export function reducer(state, action) {
         color: "All",
         size: "All",
 
-        fabrics: [],
+        brands: [],
         activeFilterOnSale: false,
       };
     default:

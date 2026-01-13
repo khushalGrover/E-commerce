@@ -2,7 +2,6 @@
 import { allProducts } from "@/data/products";
 import { openCartModal } from "@/utlis/openCartModal";
 import { openWistlistModal } from "@/utlis/openWishlist";
-import { api } from "@/utlis/api";
 
 import React, { useEffect } from "react";
 import { useContext, useState } from "react";
@@ -18,28 +17,6 @@ export default function Context({ children }) {
   const [quickViewItem, setQuickViewItem] = useState(allProducts[0]);
   const [quickAddItem, setQuickAddItem] = useState(1);
   const [totalPrice, setTotalPrice] = useState(0);
-
-  const fetchCart = async () => {
-    try {
-      const cart = await api.get("/cart");
-      if (cart && cart.items) {
-        const mappedItems = cart.items.map((item) => ({
-          ...item.product,
-          id: item.product._id || item.product.id,
-          quantity: item.quantity,
-          imgSrc: item.product.imgSrc?.url || item.product.imgSrc,
-        }));
-        setCartProducts(mappedItems);
-      }
-    } catch (err) {
-      console.log("Failed to fetch cart", err);
-    }
-  };
-
-  useEffect(() => {
-    fetchCart();
-  }, []);
-
   useEffect(() => {
     const subtotal = cartProducts.reduce((accumulator, product) => {
       return accumulator + product.quantity * product.price;
@@ -53,34 +30,28 @@ export default function Context({ children }) {
     }
     return false;
   };
-
-  const addProductToCart = async (id, qty, isModal = true) => {
-    try {
-      await api.post("/cart/add", { productId: id, quantity: qty || 1 });
-      await fetchCart();
+  const addProductToCart = (id, qty, isModal = true) => {
+    if (!isAddedToCartProducts(id)) {
+      const item = {
+        ...allProducts.filter((elm) => elm.id == id)[0],
+        quantity: qty ? qty : 1,
+      };
+      setCartProducts((pre) => [...pre, item]);
       if (isModal) {
         openCartModal();
       }
-    } catch (err) {
-      console.log("Failed to add to cart", err);
     }
   };
 
-  const updateQuantity = async (id, qty) => {
-    try {
-      await api.put("/cart/update", { productId: id, quantity: qty });
-      await fetchCart();
-    } catch (err) {
-      console.log("Failed to update quantity", err);
-    }
-  };
+  const updateQuantity = (id, qty) => {
+    if (isAddedToCartProducts(id)) {
+      let item = cartProducts.filter((elm) => elm.id == id)[0];
+      let items = [...cartProducts];
+      const itemIndex = items.indexOf(item);
 
-  const removeFromCart = async (id) => {
-    try {
-      await api.delete(`/cart/remove/${id}`);
-      await fetchCart();
-    } catch (err) {
-      console.log("Failed to remove from cart", err);
+      item.quantity = qty / 1;
+      items[itemIndex] = item;
+      setCartProducts(items);
     }
   };
 
@@ -118,7 +89,16 @@ export default function Context({ children }) {
     }
     return false;
   };
+  useEffect(() => {
+    const items = JSON.parse(localStorage.getItem("cartList"));
+    if (items?.length) {
+      setCartProducts(items);
+    }
+  }, []);
 
+  useEffect(() => {
+    localStorage.setItem("cartList", JSON.stringify(cartProducts));
+  }, [cartProducts]);
   useEffect(() => {
     const items = JSON.parse(localStorage.getItem("wishlist"));
     if (items?.length) {
@@ -150,7 +130,6 @@ export default function Context({ children }) {
     compareItem,
     setCompareItem,
     updateQuantity,
-    removeFromCart,
   };
   return (
     <dataContext.Provider value={contextElement}>

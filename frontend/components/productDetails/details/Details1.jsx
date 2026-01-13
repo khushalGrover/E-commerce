@@ -2,13 +2,11 @@
 import React, { useEffect, useState } from "react";
 import Slider1 from "../sliders/Slider1";
 import ColorSelect from "../ColorSelect";
+import SizeSelect from "../SizeSelect";
 import QuantitySelect from "../QuantitySelect";
 import Image from "next/image";
 import { useContextElement } from "@/context/Context";
 import ProductStikyBottom from "../ProductStikyBottom";
-import SizeSelect from "../SizeSelect";
-import FabricChooser from "../FabricOption";
-import QualitySelect from "../QualitySelect";
 export default function Details1({ product }) {
   const [activeColor, setActiveColor] = useState("gray");
   const [quantity, setQuantity] = useState(1);
@@ -23,75 +21,6 @@ export default function Details1({ product }) {
     updateQuantity,
   } = useContextElement();
 
-  useEffect(() => {
-    if (product?.colors?.length > 0) {
-      setActiveColor(product.colors[0].name.toLowerCase());
-    }
-  }, [product]);
-
-  if (!product) return <div>Product not found</div>;
-
-  const colorOptions = product.colors?.map((c) => ({
-    id: c._id || c.id || c.name,
-    value: c.name,
-    color: c.name.toLowerCase(),
-  })) || [];
-
-  // Helper to safely get image URL
-  const getImageUrl = (img) => {
-    if (!img) return null;
-    if (typeof img === "string") return img.trim() !== "" ? img : null;
-    if (typeof img === "object" && img.url)
-      return img.url.trim() !== "" ? img.url : null;
-    return null;
-  };
-
-  const imgSrcUrl = getImageUrl(product?.imgSrc);
-  const imgHoverUrl = getImageUrl(product?.imgHover);
-
-  const slideItems = [];
-
-  if (imgSrcUrl) {
-    slideItems.push({
-      id: 1,
-      color: product.colors?.[0]?.name?.toLowerCase() || "gray",
-      src: imgSrcUrl,
-      alt: product.title,
-      width: 600,
-      height: 800,
-    });
-  }
-
-  if (imgHoverUrl) {
-    slideItems.push({
-      id: 2,
-      color: product.colors?.[0]?.name?.toLowerCase() || "gray",
-      src: imgHoverUrl,
-      alt: product.title,
-      width: 600,
-      height: 800,
-    });
-  }
-
-  if (product.colorImages?.length > 0) {
-    product.colorImages.forEach((ci) => {
-      const colorObj = product.colors?.find(
-        (c) => c._id === ci.color || c.id === ci.color
-      );
-      const url = getImageUrl(ci.imageUrl);
-      if (url) {
-        slideItems.push({
-          id: slideItems.length + 1,
-          color: colorObj?.name?.toLowerCase() || "gray",
-          src: url,
-          alt: product.title,
-          width: 600,
-          height: 800,
-        });
-      }
-    });
-  }
-
   return (
     <section className="flat-spacing">
       <div className="tf-main-product section-image-zoom">
@@ -103,8 +32,7 @@ export default function Details1({ product }) {
                 <Slider1
                   setActiveColor={setActiveColor}
                   activeColor={activeColor}
-                  firstItem={imgSrcUrl || null}
-                  slideItems={slideItems}
+                  firstItem={product.imgSrc}
                 />
               </div>
             </div>
@@ -116,7 +44,7 @@ export default function Details1({ product }) {
                 <div className="tf-product-info-list other-image-zoom">
                   <div className="tf-product-info-heading">
                     <div className="tf-product-info-name">
-                      <div className="text text-btn-uppercase">luxury</div>
+                      <div className="text text-btn-uppercase">Clothing</div>
                       <h3 className="name">{product.title}</h3>
                       <div className="sub">
                         <div className="tf-product-info-rate">
@@ -143,13 +71,13 @@ export default function Details1({ product }) {
                       <div className="tf-product-info-price">
                         <h5 className="price-on-sale font-2">
                           {" "}
-                          ₹{product.price?.toFixed(2)}
+                          ${product.price.toFixed(2)}
                         </h5>
                         {product.oldPrice ? (
                           <>
                             <div className="compare-at-price font-2">
                               {" "}
-                              ₹{product.oldPrice.toFixed(2)}
+                              ${product.oldPrice.toFixed(2)}
                             </div>
                             <div className="badges-on-sale text-btn-uppercase">
                               -25%
@@ -160,7 +88,9 @@ export default function Details1({ product }) {
                         )}
                       </div>
                       <p>
-                        {product.description || "Serenabelle Wingback Bed – Heritage-Inspired Bedroom Classic"}
+                        The garments labelled as Committed are products that
+                        have been produced using sustainable fibres or
+                        processes, reducing their environmental impact.
                       </p>
                       <div className="tf-product-info-liveview">
                         <i className="icon icon-eye" />
@@ -175,20 +105,16 @@ export default function Details1({ product }) {
                     <ColorSelect
                       setActiveColor={setActiveColor}
                       activeColor={activeColor}
-                      colorOptions={colorOptions}
                     />
                     <SizeSelect />
-                    <QualitySelect />
                     <div className="tf-product-info-quantity">
-                      <div className="title ab_12">Choose Fabric </div>
-                      <FabricChooser />
                       <div className="title mb_12">Quantity:</div>
                       <QuantitySelect
                         quantity={
                           isAddedToCartProducts(product.id)
                             ? cartProducts.filter(
-                              (elm) => elm.id == product.id
-                            )[0].quantity
+                                (elm) => elm.id == product.id
+                              )[0].quantity
                             : quantity
                         }
                         setQuantity={(qty) => {
@@ -212,14 +138,14 @@ export default function Details1({ product }) {
                               : "Add to cart -"}
                           </span>
                           <span className="tf-qty-price total-price">
-                            ₹
+                            $
                             {isAddedToCartProducts(product.id)
                               ? (
-                                product.price *
-                                cartProducts.filter(
-                                  (elm) => elm.id == product.id
-                                )[0].quantity
-                              ).toFixed(2)
+                                  product.price *
+                                  cartProducts.filter(
+                                    (elm) => elm.id == product.id
+                                  )[0].quantity
+                                ).toFixed(2)
                               : (product.price * quantity).toFixed(2)}{" "}
                           </span>
                         </a>
@@ -294,7 +220,7 @@ export default function Details1({ product }) {
                         </div>
                         <p className="text-caption-1">
                           Estimated Delivery:&nbsp;&nbsp;<span>12-26 days</span>
-                          (International), <span>3-6 days</span> (India)
+                          (International), <span>3-6 days</span> (United States)
                         </p>
                       </div>
                       <div className="tf-product-info-return">
@@ -327,11 +253,12 @@ export default function Details1({ product }) {
                             </div>
                             <div className="line-bt" />
                             <div>
-                              <h6>Luxury Fashion</h6>
+                              <h6>Fashion Modave</h6>
                               <p>Pickup available. Usually ready in 24 hours</p>
                             </div>
                             <div>
-                              <p>M-57, DLF, Gurugram - 122008</p>
+                              <p>766 Rosalinda Forges Suite 044,</p>
+                              <p>Gracielahaven, Oregon</p>
                             </div>
                           </div>
                         </div>
@@ -354,15 +281,15 @@ export default function Details1({ product }) {
                         <p className="text-caption-1">Categories:</p>
                         <p className="text-caption-1">
                           <a href="#" className="text-1 link">
-                            Sofas
+                            Clothes
                           </a>
                           ,
                           <a href="#" className="text-1 link">
-                            Dinning Tables
+                            women
                           </a>
                           ,
                           <a href="#" className="text-1 link">
-                            TV units
+                            T-shirt
                           </a>
                         </p>
                       </li>

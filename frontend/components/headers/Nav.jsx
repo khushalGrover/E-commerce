@@ -1,352 +1,422 @@
 "use client";
-
 import Link from "next/link";
-import React, { useState, useEffect } from "react";
+import React from "react";
+import Image from "next/image";
+import { products } from "@/data/products";
 import { Swiper, SwiperSlide } from "swiper/react";
 import ProductCard1 from "../productCards/ProductCard1";
+import {
+  blogLinks,
+  demoItems,
+  otherPageLinks,
+  otherShopMenus,
+  productFeatures,
+  productLinks,
+  productStyles,
+  shopFeatures,
+  shopLayout,
+  swatchLinks,
+} from "@/data/menu";
 import { usePathname } from "next/navigation";
-
 export default function Nav() {
   const pathname = usePathname();
-  const [categories, setCategories] = useState([]);
-  const [subcategories, setSubcategories] = useState([]);
-  const [featuredProducts, setFeaturedProducts] = useState([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const fetchNavData = async () => {
-      try {
-        const categoriesRes = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/category/categories`);
-        if (!categoriesRes.ok) throw new Error('Failed to fetch categories');
-        const categoriesData = await categoriesRes.json();
-
-        const subcategoriesRes = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/subCategory/`);
-        if (!subcategoriesRes.ok) throw new Error('Failed to fetch subcategories');
-        const subcategoriesData = await subcategoriesRes.json();
-
-        const productsRes = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/product`);
-        if (!productsRes.ok) throw new Error('Failed to fetch products');
-        const productsData = await productsRes.json();
-
-        if (categoriesData.success) {
-          setCategories(categoriesData.data);
-        }
-
-        if (subcategoriesData.success) {
-          setSubcategories(subcategoriesData.data);
-        }
-
-        if (productsData.success) {
-          setFeaturedProducts(productsData.products.slice(0, 9));
-        }
-      } catch (error) {
-        console.error('Error fetching nav data:', error);
-        setCategories([]);
-        setSubcategories([]);
-        setFeaturedProducts([]);
-      } finally {
-        setLoading(false);
-        if (typeof window !== 'undefined') {
-          window.dispatchEvent(new Event('nav-ready'));
-        }
-      }
-    };
-
-    fetchNavData();
-  }, []);
-
-  const checkActive = (slug) => pathname.includes(slug);
-
-  const getSubcategoriesForCategory = (categoryId) => {
-    return subcategories.filter(sub => sub.category?._id === categoryId || sub.category === categoryId);
-  };
-
-  const renderMegaMenu = (category) => {
-    if (!category) return null;
-
-    const categorySubcategories = getSubcategoriesForCategory(category._id);
-    const categoryProducts = featuredProducts.filter(p =>
-      p.category?.slug === category.slug || p.category?._id === category._id
-    ).slice(0, 3);
-
-    return (
-      <div className="westelm-mega-menu">
-        <div className="westelm-mega-container">
-          <div className="westelm-mega-content">
-            {/* Subcategories Column */}
-            <div className="westelm-mega-column">
-              <h3 className="westelm-mega-heading">{category.name}</h3>
-              <ul className="westelm-mega-list">
-                {categorySubcategories.map((subcat, index) => (
-                  <li key={index} className="westelm-mega-list-item">
-                    <Link
-                      href={`/shop/${(category.slug || category.name?.toLowerCase())}/${(subcat.slug || subcat.name?.toLowerCase())}`}
-                      className={`westelm-mega-link ${pathname.includes(subcat.slug) ? "active" : ""}`}
-                    >
-                      {subcat.name}
-                    </Link>
-                  </li>
-                ))}
-                <li className="westelm-mega-list-item westelm-view-all">
-                  <Link
-                    href={`/shop/${(category.slug || category.name?.toLowerCase())}`}
-                    className="westelm-mega-link-bold"
-                  >
-                    View All {category.name} →
-                  </Link>
-                </li>
-              </ul>
-            </div>
-
-            {/* Featured Products Column */}
-            {categoryProducts.length > 0 && (
-              <div className="westelm-mega-products">
-                <h3 className="westelm-mega-heading">Featured</h3>
-                <div className="westelm-products-grid">
-                  {categoryProducts.map((product, i) => (
-                    <div key={i} className="westelm-product-item">
-                      <ProductCard1 product={{ ...product, colors: null }} />
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
-      </div>
-    );
-  };
-
   return (
     <>
-      <style jsx global>{`
-        /* West Elm Style Navigation */
-        .westelm-nav {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          gap: 0;
-          background: #ffffff;
-          padding: 0;
-          margin: 0;
-          list-style: none;
-          border-top: 1px solid #e5e5e5;
-          border-bottom: 1px solid #e5e5e5;
-        }
-
-        .westelm-nav-item {
-          position: relative;
-          margin: 0;
-          padding: 0;
-        }
-
-        .westelm-nav-link {
-          display: block;
-          padding: 16px 20px;
-          color: #2c2c2c;
-          text-decoration: none;
-          font-size: 14px;
-          font-weight: 500;
-          letter-spacing: 0.5px;
-          text-transform: uppercase;
-          transition: color 0.2s ease;
-          white-space: nowrap;
-        }
-
-        .westelm-nav-link:hover {
-          color: #000000;
-          background-color: #f8f8f8;
-        }
-
-        .westelm-nav-item.active .westelm-nav-link {
-          color: #000000;
-          font-weight: 600;
-          border-bottom: 2px solid #000000;
-        }
-
-        /* Mega Menu Styles */
-        .westelm-mega-menu {
-          position: fixed;
-          top: auto;
-          left: 0;
-          right: 0;
-          width: 100vw;
-          background: #ffffff;
-          border-top: 1px solid #e5e5e5;
-          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-          opacity: 0;
-          visibility: hidden;
-          transition: opacity 0.3s ease, visibility 0.3s ease;
-          z-index: 1000;
-          max-height: 0;
-          overflow: hidden;
-        }
-
-        .westelm-nav-item:hover .westelm-mega-menu {
-          opacity: 1;
-          visibility: visible;
-          max-height: 600px;
-        }
-
-        .westelm-mega-container {
-          max-width: 1400px;
-          margin: 0 auto;
-          padding: 40px 60px;
-        }
-
-        .westelm-mega-content {
-          display: grid;
-          grid-template-columns: 280px 1fr;
-          gap: 60px;
-        }
-
-        .westelm-mega-column {
-          min-width: 0;
-        }
-
-        .westelm-mega-heading {
-          font-size: 13px;
-          font-weight: 600;
-          text-transform: uppercase;
-          letter-spacing: 1px;
-          color: #2c2c2c;
-          margin-bottom: 20px;
-          padding-bottom: 10px;
-          border-bottom: 1px solid #e5e5e5;
-        }
-
-        .westelm-mega-list {
-          list-style: none;
-          padding: 0;
-          margin: 0;
-        }
-
-        .westelm-mega-list-item {
-          margin-bottom: 12px;
-        }
-
-        .westelm-mega-link {
-          color: #666666;
-          text-decoration: none;
-          font-size: 14px;
-          line-height: 1.6;
-          transition: color 0.2s ease;
-          display: block;
-        }
-
-        .westelm-mega-link:hover {
-          color: #000000;
-        }
-
-        .westelm-mega-link.active {
-          color: #000000;
-          font-weight: 600;
-        }
-
-        .westelm-mega-link-bold {
-          color: #2c2c2c;
-          text-decoration: none;
-          font-size: 14px;
-          font-weight: 600;
-          transition: color 0.2s ease;
-          display: inline-block;
-        }
-
-        .westelm-mega-link-bold:hover {
-          color: #000000;
-        }
-
-        .westelm-view-all {
-          margin-top: 20px;
-          padding-top: 15px;
-          border-top: 1px solid #e5e5e5;
-        }
-
-        .westelm-mega-products {
-          min-width: 0;
-        }
-
-        .westelm-products-grid {
-          display: grid;
-          grid-template-columns: repeat(3, 1fr);
-          gap: 30px;
-        }
-
-        .westelm-product-item {
-          min-width: 0;
-        }
-
-        /* Responsive Design */
-        @media (max-width: 1200px) {
-          .westelm-mega-content {
-            grid-template-columns: 240px 1fr;
-            gap: 40px;
-          }
-
-          .westelm-products-grid {
-            grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
-          }
-
-          .westelm-mega-container {
-            padding: 30px 40px;
-          }
-        }
-
-        @media (max-width: 768px) {
-          .westelm-nav {
-            overflow-x: auto;
-            justify-content: flex-start;
-            -webkit-overflow-scrolling: touch;
-          }
-
-          .westelm-nav-link {
-            padding: 14px 16px;
-            font-size: 13px;
-          }
-
-          .westelm-mega-content {
-            grid-template-columns: 1fr;
-            gap: 30px;
-          }
-
-          .westelm-products-grid {
-            grid-template-columns: 1fr;
-          }
-
-          .westelm-mega-container {
-            padding: 20px;
-          }
-        }
-      `}</style>
-
-      <ul className="westelm-nav">
-        <li className={`westelm-nav-item ${pathname === "/" ? "active" : ""}`}>
-          <Link href="/" className="westelm-nav-link">
-            Home
-          </Link>
-        </li>
-
-        {categories.map((category, index) => {
-          const hasSubcategories = getSubcategoriesForCategory(category._id).length > 0;
-          const isActive = checkActive(category.slug);
-
-          return (
-            <li
-              key={category._id || index}
-              className={`westelm-nav-item ${isActive ? "active" : ""}`}
-            >
-              <Link
-                href={`/shop/${(category.slug || category.name?.toLowerCase())}`}
-                className="westelm-nav-link"
+      {" "}
+      <li
+        className={`menu-item ${
+          [...demoItems].some(
+            (elm) => elm.href.split("/")[1] == pathname.split("/")[1]
+          )
+            ? "active"
+            : ""
+        } `}
+      >
+        <a href="#" className="item-link">
+          Home
+          <i className="icon icon-arrow-down" />
+        </a>
+        <div className="sub-menu mega-menu">
+          <div className="container">
+            <div className="row-demo">
+              {demoItems.slice(0, 12).map((item, index) => (
+                <div
+                  className={`demo-item ${
+                    pathname.split("/")[1] === item.href.split("/")[1]
+                      ? "active"
+                      : ""
+                  }`}
+                  key={item.href}
+                >
+                  <Link href={item.href}>
+                    <div className="demo-image position-relative">
+                      <Image
+                        className="lazyload"
+                        data-src={item.src}
+                        alt={item.alt}
+                        src={item.src}
+                        width={273}
+                        height={300}
+                      />
+                      {item.label.length > 0 && (
+                        <div className="demo-label">
+                          {item.label.map((label, labelIndex) => (
+                            <span
+                              key={labelIndex}
+                              className={`demo-${label.toLowerCase()}`}
+                            >
+                              {label}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                    <span className="demo-name">{item.name}</span>
+                  </Link>
+                </div>
+              ))}
+            </div>
+            <div className="text-center view-all-demo">
+              <a href="#modalDemo" data-bs-toggle="modal" className="tf-btn">
+                <span className="text">View All Demos</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </li>
+      <li
+        className={`menu-item ${
+          [
+            ...shopLayout,
+            ...shopFeatures,
+            ...productStyles,
+            ...otherShopMenus,
+          ].some((elm) => elm.href.split("/")[1] == pathname.split("/")[1])
+            ? "active"
+            : ""
+        } `}
+      >
+        <a href="#" className="item-link">
+          Shop
+          <i className="icon icon-arrow-down" />
+        </a>
+        <div className="sub-menu mega-menu">
+          <div className="container">
+            <div className="row">
+              <div className="col-lg-2">
+                <div className="mega-menu-item">
+                  <div className="menu-heading">Shop Layout</div>
+                  <ul className="menu-list">
+                    {shopLayout.map((link, index) => (
+                      <li
+                        key={index}
+                        className={`menu-item-li ${
+                          pathname.split("/")[1] == link.href.split("/")[1]
+                            ? "active"
+                            : ""
+                        } `}
+                      >
+                        <Link href={link.href} className="menu-link-text">
+                          {link.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+              <div className="col-lg-2">
+                <div className="mega-menu-item">
+                  <div className="menu-heading">Shop Features</div>
+                  <ul className="menu-list">
+                    {shopFeatures.map((link, index) => (
+                      <li
+                        key={index}
+                        className={`menu-item-li ${
+                          pathname.split("/")[1] == link.href.split("/")[1]
+                            ? "active"
+                            : ""
+                        } `}
+                      >
+                        <Link href={link.href} className="menu-link-text">
+                          {link.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+              <div className="col-lg-2">
+                <div className="mega-menu-item">
+                  <div className="menu-heading">Products Hover</div>
+                  <ul className="menu-list">
+                    {productStyles.map((style, index) => (
+                      <li
+                        key={index}
+                        className={`menu-item-li ${
+                          pathname.split("/")[1] == style.href.split("/")[1]
+                            ? "active"
+                            : ""
+                        } `}
+                      >
+                        <Link href={style.href} className="menu-link-text">
+                          {style.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+              <div className="col-lg-2">
+                <div className="mega-menu-item">
+                  <div className="menu-heading">My Pages</div>
+                  <ul className="menu-list">
+                    {otherShopMenus.map((link, index) => (
+                      <li
+                        key={index}
+                        className={`menu-item-li ${
+                          pathname.split("/")[1] == link.href.split("/")[1]
+                            ? "active"
+                            : ""
+                        } `}
+                      >
+                        <Link href={link.href} className="menu-link-text">
+                          {link.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+              <div className="col-lg-4">
+                <div className="wrapper-sub-shop">
+                  <div className="menu-heading">Recent Products</div>
+                  <Swiper
+                    dir="ltr"
+                    className="swiper tf-product-header"
+                    slidesPerView={2}
+                    spaceBetween={20}
+                  >
+                    {products
+                      .slice(0, 4)
+                      .map((elm) => ({
+                        ...elm,
+                        colors: null,
+                      }))
+                      .map((elm, i) => (
+                        <SwiperSlide key={i} className="swiper-slide">
+                          <ProductCard1 product={elm} />
+                        </SwiperSlide>
+                      ))}
+                  </Swiper>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </li>
+      <li
+        className={`menu-item ${
+          [...productLinks, ...swatchLinks, ...productFeatures].some(
+            (elm) => elm.href.split("/")[1] == pathname.split("/")[1]
+          )
+            ? "active"
+            : ""
+        } `}
+      >
+        <a href="#" className="item-link">
+          Products
+          <i className="icon icon-arrow-down" />
+        </a>
+        <div className="sub-menu mega-menu">
+          <div className="container">
+            <div className="row">
+              <div className="col-lg-3">
+                <div className="mega-menu-item">
+                  <div className="menu-heading">Products Layout</div>
+                  <ul className="menu-list">
+                    {productLinks.map((link, index) => (
+                      <li
+                        key={index}
+                        className={`menu-item-li ${
+                          pathname.split("/")[1] == link.href.split("/")[1]
+                            ? "active"
+                            : ""
+                        } `}
+                      >
+                        <Link href={link.href} className="menu-link-text">
+                          {link.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+              <div className="col-lg-3">
+                <div className="mega-menu-item">
+                  <div className="menu-heading">Colors Swatched</div>
+                  <ul className="menu-list">
+                    {swatchLinks.map((link, index) => (
+                      <li
+                        key={index}
+                        className={`menu-item-li ${
+                          pathname.split("/")[1] == link.href.split("/")[1]
+                            ? "active"
+                            : ""
+                        } `}
+                      >
+                        <Link href={link.href} className="menu-link-text">
+                          {link.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+              <div className="col-lg-3">
+                <div className="mega-menu-item">
+                  <div className="menu-heading">Products Features</div>
+                  <ul className="menu-list">
+                    {productFeatures.map((link, index) => (
+                      <li
+                        key={index}
+                        className={`menu-item-li ${
+                          pathname.split("/")[1] == link.href.split("/")[1]
+                            ? "active"
+                            : ""
+                        } `}
+                      >
+                        <Link
+                          href={link.href}
+                          className={`menu-link-text ${
+                            link.badge ? "position-relative" : ""
+                          } `}
+                        >
+                          {link.name}
+                          {link.badge && (
+                            <div className="demo-label">
+                              <span className="demo-new">{link.badge}</span>
+                            </div>
+                          )}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+              <div className="col-lg-3">
+                <div className="menu-heading">Best seller</div>
+                <div className="sec-cls-header">
+                  <div className="collection-position hover-img">
+                    <Link href={`/shop-collection`} className="img-style">
+                      <Image
+                        className="lazyload"
+                        data-src="/images/collections/cls-header.jpg"
+                        alt="banner-cls"
+                        src="/images/collections/cls-header.jpg"
+                        width={300}
+                        height={400}
+                      />
+                    </Link>
+                    <div className="content">
+                      <div className="title-top">
+                        <h4 className="title">
+                          <Link
+                            href={`/shop-collection`}
+                            className="link text-white wow fadeInUp"
+                          >
+                            Shop our top picks
+                          </Link>
+                        </h4>
+                        <p className="desc text-white wow fadeInUp">
+                          Reserved for special occasions
+                        </p>
+                      </div>
+                      <div>
+                        <Link
+                          href={`/shop-collection`}
+                          className="tf-btn btn-md btn-white"
+                        >
+                          <span className="text">Shop Now</span>
+                          <i className="icon icon-arrowUpRight" />
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </li>
+      <li
+        className={`menu-item position-relative ${
+          [...blogLinks].some(
+            (elm) => elm.href.split("/")[1] == pathname.split("/")[1]
+          )
+            ? "active"
+            : ""
+        } `}
+      >
+        <a href="#" className="item-link">
+          Blog
+          <i className="icon icon-arrow-down" />
+        </a>
+        <div className="sub-menu submenu-default">
+          <ul className="menu-list">
+            {blogLinks.map((link, index) => (
+              <li
+                key={index}
+                className={`menu-item-li ${
+                  pathname.split("/")[1] == link.href.split("/")[1]
+                    ? "active"
+                    : ""
+                } `}
               >
-                {category.name}
-              </Link>
-              {hasSubcategories && renderMegaMenu(category)}
-            </li>
-          );
-        })}
-      </ul>
+                <Link href={link.href} className="menu-link-text">
+                  {link.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </li>
+      <li
+        className={`menu-item position-relative ${
+          [...otherPageLinks].some(
+            (elm) => elm.href.split("/")[1] == pathname.split("/")[1]
+          )
+            ? "active"
+            : ""
+        } `}
+      >
+        <a href="#" className="item-link">
+          Pages
+          <i className="icon icon-arrow-down" />
+        </a>
+        <div className="sub-menu submenu-default">
+          <ul className="menu-list">
+            {otherPageLinks.map((link, index) => (
+              <li
+                key={index}
+                className={`menu-item-li ${
+                  pathname.split("/")[1] == link.href.split("/")[1]
+                    ? "active"
+                    : ""
+                } `}
+              >
+                <Link href={link.href} className="menu-link-text">
+                  {link.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </li>
+      <li className="menu-item">
+        <a href="https://themeforest.net/user/themesflat" className="item-link">
+          Buy Theme
+        </a>
+      </li>
     </>
   );
 }

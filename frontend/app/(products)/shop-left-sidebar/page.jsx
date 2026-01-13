@@ -1,21 +1,16 @@
-"use client"
 import Footer1 from "@/components/footers/Footer1";
-import Header2 from "@/components/headers/Header2";
+import Header1 from "@/components/headers/Header1";
 import Topbar6 from "@/components/headers/Topbar6";
 import Products11 from "@/components/products/Products11";
+
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import React from "react";
 
-export default function ShopLeftSidebarPage({ children, title, category, subCategory }) {
-  const pathname = usePathname();
-  const formattedTitle = title || pathname.split('/').pop().charAt(0).toUpperCase() +
-    pathname.split('/').pop().slice(1);
-
+export default function ShopLeftSidebarPage() {
   return (
     <>
       <Topbar6 bgColor="bg-main" />
-      <Header2 />
+      <Header1 />
       <div
         className="page-title"
         style={{ backgroundImage: "url(/images/section/page-title.jpg)" }}
@@ -23,7 +18,7 @@ export default function ShopLeftSidebarPage({ children, title, category, subCate
         <div className="container-full">
           <div className="row">
             <div className="col-12">
-              <h3 className="heading text-center">{formattedTitle}</h3>
+              <h3 className="heading text-center">Women</h3>
               <ul className="breadcrumbs d-flex align-items-center justify-content-center">
                 <li>
                   <Link className="link" href={`/`}>
@@ -33,15 +28,14 @@ export default function ShopLeftSidebarPage({ children, title, category, subCate
                 <li>
                   <i className="icon-arrRight" />
                 </li>
-                <li>{formattedTitle}</li>
+                <li>Women</li>
               </ul>
             </div>
           </div>
         </div>
       </div>
-      <Products11 category={category} subCategorySlug={subCategory} />
+      <Products11 />
       <Footer1 />
-      {children}
     </>
   );
 }

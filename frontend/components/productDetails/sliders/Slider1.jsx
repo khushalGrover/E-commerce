@@ -8,7 +8,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import Image from "next/image";
 export default function Slider1({
   activeColor = "gray",
-  setActiveColor = () => { },
+  setActiveColor = () => {},
   firstItem,
   slideItems = slides,
   thumbSlidePerView = 6,
@@ -163,7 +163,6 @@ export default function Slider1({
                 src={slide.src}
                 width={slide.width}
                 height={slide.height}
-                style={{ objectFit: 'contain', width: '100%', height: '100%' }}
               />
             </div>
           </SwiperSlide>
@@ -193,7 +192,7 @@ export default function Slider1({
               className="item"
               data-pswp-width={slide.width}
               data-pswp-height={slide.height}
-            //   onClick={() => openLightbox(index)}
+              //   onClick={() => openLightbox(index)}
             >
               <Image
                 className="tf-image-zoom lazyload"
@@ -203,7 +202,6 @@ export default function Slider1({
                 src={slide.src}
                 width={slide.width}
                 height={slide.height}
-                style={{ objectFit: 'contain', width: '100%', height: '100%' }}
               />
             </a>
           </SwiperSlide>

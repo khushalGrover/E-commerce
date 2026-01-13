@@ -7,17 +7,17 @@ import { useContextElement } from "@/context/Context";
 const discounts = [
   {
     discount: "10% OFF",
-    details: "For all orders from 200₹",
+    details: "For all orders from 200$",
     code: "Mo234231",
   },
   {
     discount: "10% OFF",
-    details: "For all orders from 200₹",
+    details: "For all orders from 200$",
     code: "Mo234231",
   },
   {
     discount: "10% OFF",
-    details: "For all orders from 200₹",
+    details: "For all orders from 200$",
     code: "Mo234231",
   },
 ];
@@ -42,14 +42,19 @@ const shippingOptions = [
 export default function ShopCart() {
   const [activeDiscountIndex, setActiveDiscountIndex] = useState(1);
   const [selectedOption, setSelectedOption] = useState(shippingOptions[0]);
-  const { cartProducts, setCartProducts, totalPrice, updateQuantity, removeFromCart } = useContextElement();
+  const { cartProducts, setCartProducts, totalPrice } = useContextElement();
   const setQuantity = (id, quantity) => {
     if (quantity >= 1) {
-      updateQuantity(id, quantity);
+      const item = cartProducts.filter((elm) => elm.id == id)[0];
+      const items = [...cartProducts];
+      const itemIndex = items.indexOf(item);
+      item.quantity = quantity;
+      items[itemIndex] = item;
+      setCartProducts(items);
     }
   };
   const removeItem = (id) => {
-    removeFromCart(id);
+    setCartProducts((pre) => [...pre.filter((elm) => elm.id != id)]);
   };
   const handleOptionChange = (elm) => {
     setSelectedOption(elm);
@@ -93,7 +98,7 @@ export default function ShopCart() {
                   <div className="text">
                     Buy
                     <span className="fw-semibold text-primary">
-                      ₹70.00
+                      $70.00
                     </span>{" "}
                     more to get <span className="fw-semibold">Freeship</span>
                   </div>
@@ -172,7 +177,7 @@ export default function ShopCart() {
                             className="tf-cart-item_price text-center"
                           >
                             <div className="cart-price text-button price-on-sale">
-                              ₹{elm.price.toFixed(2)}
+                              ${elm.price.toFixed(2)}
                             </div>
                           </td>
                           <td
@@ -210,7 +215,7 @@ export default function ShopCart() {
                             className="tf-cart-item_total text-center"
                           >
                             <div className="cart-total text-button total-price">
-                              ₹{(elm.price * elm.quantity).toFixed(2)}
+                              ${(elm.price * elm.quantity).toFixed(2)}
                             </div>
                           </td>
                           <td
@@ -234,8 +239,9 @@ export default function ShopCart() {
                     {discounts.map((item, index) => (
                       <div
                         key={index}
-                        className={`box-discount ${activeDiscountIndex === index ? "active" : ""
-                          }`}
+                        className={`box-discount ${
+                          activeDiscountIndex === index ? "active" : ""
+                        }`}
                         onClick={() => setActiveDiscountIndex(index)}
                       >
                         <div className="discount-top">
@@ -277,11 +283,11 @@ export default function ShopCart() {
                   <h5 className="title">Order Summary</h5>
                   <div className="subtotal text-button d-flex justify-content-between align-items-center">
                     <span>Subtotal</span>
-                    <span className="total">₹{totalPrice.toFixed(2)}</span>
+                    <span className="total">${totalPrice.toFixed(2)}</span>
                   </div>
                   <div className="discount text-button d-flex justify-content-between align-items-center">
                     <span>Discounts</span>
-                    <span className="total">₹{totalPrice ? "20" : 0}</span>
+                    <span className="total">${totalPrice ? "20" : 0}</span>
                   </div>
                   <div className="ship">
                     <span className="text-button">Shipping</span>
@@ -299,7 +305,7 @@ export default function ShopCart() {
                           <label htmlFor={option.id}>
                             <span>{option.label}</span>
                             <span className="price">
-                              ₹{option.price.toFixed(2)}
+                              ${option.price.toFixed(2)}
                             </span>
                           </label>
                         </fieldset>
@@ -309,7 +315,7 @@ export default function ShopCart() {
                   <h5 className="total-order d-flex justify-content-between align-items-center">
                     <span>Total</span>
                     <span className="total">
-                      ₹
+                      $
                       {totalPrice
                         ? (selectedOption.price + totalPrice).toFixed(2)
                         : 0}

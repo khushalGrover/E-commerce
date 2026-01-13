@@ -233,8 +233,8 @@ export const demoItems = [
 ];
 
 export const shopLayout = [
-  { href: "/", name: "Default Grid" },
-  { href: "/", name: "Default List" },
+  { href: "/shop-default-grid", name: "Default Grid" },
+  { href: "/shop-default-list", name: "Default List" },
   { href: "/shop-fullwidth-list", name: "Full Width List" },
   { href: "/shop-fullwidth-grid", name: "Full Width Grid" },
   { href: "/shop-left-sidebar", name: "Left Sidebar" },

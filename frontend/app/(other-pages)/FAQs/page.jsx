@@ -1,20 +1,19 @@
 import Footer1 from "@/components/footers/Footer1";
-import Header2 from "@/components/headers/Header2";
+import Header1 from "@/components/headers/Header1";
 import Topbar6 from "@/components/headers/Topbar6";
 import Faqs from "@/components/otherPages/Faqs";
 import React from "react";
 import Link from "next/link";
-
 export const metadata = {
-  title: "Frequently Asked Questions || Curve & Comfy - Your Home Comfort Partner",
-  description: "Find answers to common questions about Curve & Comfy's products, shipping, returns, and more. We're here to help you create your perfect home.",
+  title: "Faqs || Modave - Multipurpose React Nextjs eCommerce Template",
+  description: "Modave - Multipurpose React Nextjs eCommerce Template",
 };
 
 export default function FAQSPage() {
   return (
     <>
       <Topbar6 bgColor="bg-main" />
-      <Header2 />
+      <Header1 />
       <div
         className="page-title"
         style={{ backgroundImage: "url(/images/section/page-title.jpg)" }}

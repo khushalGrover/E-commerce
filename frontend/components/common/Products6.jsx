@@ -20,13 +20,13 @@ export default function Products6() {
           dir="ltr"
           className="swiper tf-sw-latest"
           breakpoints={{
-            0: { slidesPerView: 1, spaceBetween: 15 },
-            480: { slidesPerView: 2, spaceBetween: 15 },
-            768: { slidesPerView: 3, spaceBetween: 20 },
+            0: { slidesPerView: 2, spaceBetween: 15 },
+
+            768: { slidesPerView: 3, spaceBetween: 30 },
             1200: { slidesPerView: 4, spaceBetween: 30 },
           }}
         >
-          {products12.slice(4, 8).map((product, index) => (
+          {products12.slice(4).map((product, index) => (
             <SwiperSlide key={index}>
               <ProductCard1 product={product} />
             </SwiperSlide>

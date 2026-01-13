@@ -1,31 +1,11 @@
 "use client";
-import axios from "axios";
 import ProductCard1 from "@/components/productCards/ProductCard1";
-import React, { useState, useEffect } from "react";
+import { products } from "@/data/products";
+import React from "react";
 import { Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 
-export default function Products4({ parentClass = "", items }) {
-  const [products, setProducts] = useState([]);
-
-  useEffect(() => {
-    const fetchProducts = async () => {
-      try {
-        const response = await axios.get(`${process.env.NEXT_PUBLIC_API_URL}/product`);
-        if (response.data.success) {
-          setProducts(response.data.products);
-        }
-      } catch (error) {
-        console.error('Error fetching products in Products4:', error);
-      }
-    };
-
-    if (!items) {
-      fetchProducts();
-    }
-  }, [items]);
-
-  const data = items && items.length ? items : products.slice(0, 4);
+export default function Products4({ parentClass = "" }) {
   return (
     <section className={parentClass}>
       <div className="container">
@@ -38,11 +18,12 @@ export default function Products4({ parentClass = "", items }) {
         <Swiper
           className="swiper tf-sw-latest"
           dir="ltr"
-          spaceBetween={24}
+          spaceBetween={15}
           breakpoints={{
-            0: { slidesPerView: 2, spaceBetween: 20 },
-            768: { slidesPerView: 3, spaceBetween: 32 },
-            1200: { slidesPerView: 3, spaceBetween: 32 },
+            0: { slidesPerView: 2, spaceBetween: 15 },
+
+            768: { slidesPerView: 3, spaceBetween: 30 },
+            1200: { slidesPerView: 4, spaceBetween: 30 },
           }}
           modules={[Pagination]}
           pagination={{
@@ -50,9 +31,9 @@ export default function Products4({ parentClass = "", items }) {
             el: ".spd5",
           }}
         >
-          {data.map((product, i) => (
+          {products.slice(0, 4).map((product, i) => (
             <SwiperSlide key={i} className="swiper-slide">
-              <ProductCard1 product={product} imageFit="cover" aspectRatio="1/1.4" />
+              <ProductCard1 product={product} />
             </SwiperSlide>
           ))}
 

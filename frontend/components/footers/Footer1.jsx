@@ -99,7 +99,7 @@ export default function Footer1({
                           src={
                             dark
                               ? "/images/logo/logo-white.svg"
-                              : "/images/logo/footerlogo.svg"
+                              : "/images/logo/logo.svg"
                           }
                           width={127}
                           height={24}
@@ -108,7 +108,7 @@ export default function Footer1({
                       </Link>
                     </div>
                     <div className="footer-address">
-                      <p>M-57, DLF, Gurugram - 122008</p>
+                      <p>549 Oak St.Crystal Lake, IL 60014</p>
                       <Link
                         href={`/contact`}
                         className={`tf-btn-default fw-6 ${
@@ -122,11 +122,11 @@ export default function Footer1({
                     <ul className="footer-info">
                       <li>
                         <i className="icon-mail" />
-                        <p>info@ekanchair.com</p>
+                        <p>themesflat@gmail.com</p>
                       </li>
                       <li>
                         <i className="icon-phone" />
-                        <p>+91 88006 16363</p>
+                        <p>315-666-6688</p>
                       </li>
                     </ul>
                     <ul
@@ -271,9 +271,9 @@ export default function Footer1({
                   <div className="footer-bottom-wrap">
                     <div className="left">
                       <p className="text-caption-1">
-                        ©{new Date().getFullYear()} RanTechnology. All Rights Reserved.
+                        ©{new Date().getFullYear()} Modave. All Rights Reserved.
                       </p>
-                    {/*  <div className="tf-cur justify-content-end">
+                      <div className="tf-cur justify-content-end">
                         <div className="tf-currencies">
                           <CurrencySelect light={dark ? true : false} />
                         </div>
@@ -284,7 +284,7 @@ export default function Footer1({
                             }`}
                           />
                         </div>
-                      </div>*/}
+                      </div>
                     </div>
                     <div className="tf-payment">
                       <p className="text-caption-1">Payment:</p>

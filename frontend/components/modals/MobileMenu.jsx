@@ -68,12 +68,13 @@ export default function MobileMenu() {
               <li className="nav-mb-item active">
                 <a
                   href="#dropdown-menu-one"
-                  className={`collapsed mb-menu-link ${[...demoItems].some(
-                    (elm) => elm.href.split("/")[1] == pathname.split("/")[1]
-                  )
-                    ? "active"
-                    : ""
-                    } `}
+                  className={`collapsed mb-menu-link ${
+                    [...demoItems].some(
+                      (elm) => elm.href.split("/")[1] == pathname.split("/")[1]
+                    )
+                      ? "active"
+                      : ""
+                  } `}
                   data-bs-toggle="collapse"
                   aria-expanded="true"
                   aria-controls="dropdown-menu-one"
@@ -81,27 +82,45 @@ export default function MobileMenu() {
                   <span>Home</span>
                   <span className="btn-open-sub" />
                 </a>
-
+                <div id="dropdown-menu-one" className="collapse">
+                  <ul className="sub-nav-menu">
+                    {demoItems.map((link, i) => (
+                      <li key={i}>
+                        <Link
+                          href={link.href}
+                          className={`sub-nav-link ${
+                            pathname.split("/")[1] == link.href.split("/")[1]
+                              ? "active"
+                              : ""
+                          } `}
+                        >
+                          {link.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </li>
               <li className="nav-mb-item">
                 <a
                   href="#dropdown-menu-two"
-                  className={`collapsed mb-menu-link ${[
-                    ...shopLayout,
-                    ...shopFeatures,
-                    ...productStyles,
-                    ...otherShopMenus,
-                  ].some(
-                    (elm) => elm.href.split("/")[1] == pathname.split("/")[1]
-                  )
-                    ? "active"
-                    : ""
-                    } `}
+                  className={`collapsed mb-menu-link ${
+                    [
+                      ...shopLayout,
+                      ...shopFeatures,
+                      ...productStyles,
+                      ...otherShopMenus,
+                    ].some(
+                      (elm) => elm.href.split("/")[1] == pathname.split("/")[1]
+                    )
+                      ? "active"
+                      : ""
+                  } `}
                   data-bs-toggle="collapse"
                   aria-expanded="true"
                   aria-controls="dropdown-menu-two"
                 >
-                  <span>Sofa</span>
+                  <span>Shop</span>
                   <span className="btn-open-sub" />
                 </a>
                 <div id="dropdown-menu-two" className="collapse">
@@ -109,18 +128,19 @@ export default function MobileMenu() {
                     <li>
                       <a
                         href="#sub-shop-one"
-                        className={`sub-nav-link collapsed ${[...shopLayout].some(
-                          (elm) =>
-                            elm.href.split("/")[1] == pathname.split("/")[1]
-                        )
-                          ? "active"
-                          : ""
-                          } `}
+                        className={`sub-nav-link collapsed ${
+                          [...shopLayout].some(
+                            (elm) =>
+                              elm.href.split("/")[1] == pathname.split("/")[1]
+                          )
+                            ? "active"
+                            : ""
+                        } `}
                         data-bs-toggle="collapse"
                         aria-expanded="true"
                         aria-controls="sub-shop-one"
                       >
-                        <span>Chair</span>
+                        <span>Shop layout</span>
                         <span className="btn-open-sub" />
                       </a>
                       <div id="sub-shop-one" className="collapse">
@@ -129,11 +149,12 @@ export default function MobileMenu() {
                             <li key={i}>
                               <Link
                                 href={link.href}
-                                className={`sub-nav-link ${pathname.split("/")[1] ==
+                                className={`sub-nav-link ${
+                                  pathname.split("/")[1] ==
                                   link.href.split("/")[1]
-                                  ? "active"
-                                  : ""
-                                  } `}
+                                    ? "active"
+                                    : ""
+                                } `}
                               >
                                 {link.name}
                               </Link>
@@ -145,18 +166,19 @@ export default function MobileMenu() {
                     <li>
                       <a
                         href="#sub-shop-two"
-                        className={`sub-nav-link collapsed ${[...shopFeatures].some(
-                          (elm) =>
-                            elm.href.split("/")[1] == pathname.split("/")[1]
-                        )
-                          ? "active"
-                          : ""
-                          } `}
+                        className={`sub-nav-link collapsed ${
+                          [...shopFeatures].some(
+                            (elm) =>
+                              elm.href.split("/")[1] == pathname.split("/")[1]
+                          )
+                            ? "active"
+                            : ""
+                        } `}
                         data-bs-toggle="collapse"
                         aria-expanded="true"
                         aria-controls="sub-shop-two"
                       >
-                        <span>Table</span>
+                        <span>Shop Features</span>
                         <span className="btn-open-sub" />
                       </a>
                       <div id="sub-shop-two" className="collapse">
@@ -165,11 +187,12 @@ export default function MobileMenu() {
                             <li key={i}>
                               <Link
                                 href={link.href}
-                                className={`sub-nav-link ${pathname.split("/")[1] ==
+                                className={`sub-nav-link ${
+                                  pathname.split("/")[1] ==
                                   link.href.split("/")[1]
-                                  ? "active"
-                                  : ""
-                                  } `}
+                                    ? "active"
+                                    : ""
+                                } `}
                               >
                                 {link.name}
                               </Link>
@@ -181,18 +204,19 @@ export default function MobileMenu() {
                     <li>
                       <a
                         href="#sub-shop-three"
-                        className={`sub-nav-link collapsed ${[...productStyles].some(
-                          (elm) =>
-                            elm.href.split("/")[1] == pathname.split("/")[1]
-                        )
-                          ? "active"
-                          : ""
-                          } `}
+                        className={`sub-nav-link collapsed ${
+                          [...productStyles].some(
+                            (elm) =>
+                              elm.href.split("/")[1] == pathname.split("/")[1]
+                          )
+                            ? "active"
+                            : ""
+                        } `}
                         data-bs-toggle="collapse"
                         aria-expanded="true"
                         aria-controls="sub-shop-three"
                       >
-                        <span>Bar Unit</span>
+                        <span>Products Hover</span>
                         <span className="btn-open-sub" />
                       </a>
                       <div id="sub-shop-three" className="collapse">
@@ -201,11 +225,12 @@ export default function MobileMenu() {
                             <li key={i}>
                               <Link
                                 href={link.href}
-                                className={`sub-nav-link ${pathname.split("/")[1] ==
+                                className={`sub-nav-link ${
+                                  pathname.split("/")[1] ==
                                   link.href.split("/")[1]
-                                  ? "active"
-                                  : ""
-                                  } `}
+                                    ? "active"
+                                    : ""
+                                } `}
                               >
                                 {link.name}
                               </Link>
@@ -217,18 +242,19 @@ export default function MobileMenu() {
                     <li>
                       <a
                         href="#sub-shop-four"
-                        className={`sub-nav-link collapsed ${[...otherShopMenus].some(
-                          (elm) =>
-                            elm.href.split("/")[1] == pathname.split("/")[1]
-                        )
-                          ? "active"
-                          : ""
-                          } `}
+                        className={`sub-nav-link collapsed ${
+                          [...otherShopMenus].some(
+                            (elm) =>
+                              elm.href.split("/")[1] == pathname.split("/")[1]
+                          )
+                            ? "active"
+                            : ""
+                        } `}
                         data-bs-toggle="collapse"
                         aria-expanded="true"
                         aria-controls="sub-shop-four"
                       >
-                        <span>Bar Unit</span>
+                        <span>My Pages</span>
                         <span className="btn-open-sub" />
                       </a>
                       <div id="sub-shop-four" className="collapse">
@@ -237,11 +263,12 @@ export default function MobileMenu() {
                             <li key={i}>
                               <Link
                                 href={link.href}
-                                className={`sub-nav-link ${pathname.split("/")[1] ==
+                                className={`sub-nav-link ${
+                                  pathname.split("/")[1] ==
                                   link.href.split("/")[1]
-                                  ? "active"
-                                  : ""
-                                  } `}
+                                    ? "active"
+                                    : ""
+                                } `}
                               >
                                 {link.name}
                               </Link>
@@ -256,17 +283,18 @@ export default function MobileMenu() {
               <li className="nav-mb-item">
                 <a
                   href="#dropdown-menu-three"
-                  className={`collapsed mb-menu-link ${[...productLinks, ...swatchLinks, ...productFeatures].some(
-                    (elm) => elm.href.split("/")[1] == pathname.split("/")[1]
-                  )
-                    ? "active"
-                    : ""
-                    } `}
+                  className={`collapsed mb-menu-link ${
+                    [...productLinks, ...swatchLinks, ...productFeatures].some(
+                      (elm) => elm.href.split("/")[1] == pathname.split("/")[1]
+                    )
+                      ? "active"
+                      : ""
+                  } `}
                   data-bs-toggle="collapse"
                   aria-expanded="true"
                   aria-controls="dropdown-menu-three"
                 >
-                  <span>Bookshelves</span>
+                  <span>Products</span>
                   <span className="btn-open-sub" />
                 </a>
                 <div id="dropdown-menu-three" className="collapse">
@@ -274,18 +302,19 @@ export default function MobileMenu() {
                     <li>
                       <a
                         href="#sub-product-one"
-                        className={`sub-nav-link collapsed ${[...productLinks].some(
-                          (elm) =>
-                            elm.href.split("/")[1] == pathname.split("/")[1]
-                        )
-                          ? "active"
-                          : ""
-                          } `}
+                        className={`sub-nav-link collapsed ${
+                          [...productLinks].some(
+                            (elm) =>
+                              elm.href.split("/")[1] == pathname.split("/")[1]
+                          )
+                            ? "active"
+                            : ""
+                        } `}
                         data-bs-toggle="collapse"
                         aria-expanded="true"
                         aria-controls="sub-product-one"
                       >
-                        <span>Cabinets</span>
+                        <span>Products Layout</span>
                         <span className="btn-open-sub" />
                       </a>
                       <div id="sub-product-one" className="collapse">
@@ -294,11 +323,12 @@ export default function MobileMenu() {
                             <li key={i}>
                               <Link
                                 href={link.href}
-                                className={`sub-nav-link ${pathname.split("/")[1] ==
+                                className={`sub-nav-link ${
+                                  pathname.split("/")[1] ==
                                   link.href.split("/")[1]
-                                  ? "active"
-                                  : ""
-                                  } `}
+                                    ? "active"
+                                    : ""
+                                } `}
                               >
                                 {link.name}
                               </Link>
@@ -310,13 +340,14 @@ export default function MobileMenu() {
                     <li>
                       <a
                         href="#sub-product-two"
-                        className={`sub-nav-link collapsed ${[...swatchLinks].some(
-                          (elm) =>
-                            elm.href.split("/")[1] == pathname.split("/")[1]
-                        )
-                          ? "active"
-                          : ""
-                          } `}
+                        className={`sub-nav-link collapsed ${
+                          [...swatchLinks].some(
+                            (elm) =>
+                              elm.href.split("/")[1] == pathname.split("/")[1]
+                          )
+                            ? "active"
+                            : ""
+                        } `}
                         data-bs-toggle="collapse"
                         aria-expanded="true"
                         aria-controls="sub-product-two"
@@ -330,11 +361,12 @@ export default function MobileMenu() {
                             <li key={i}>
                               <Link
                                 href={link.href}
-                                className={`sub-nav-link ${pathname.split("/")[1] ==
+                                className={`sub-nav-link ${
+                                  pathname.split("/")[1] ==
                                   link.href.split("/")[1]
-                                  ? "active"
-                                  : ""
-                                  } `}
+                                    ? "active"
+                                    : ""
+                                } `}
                               >
                                 {link.name}
                               </Link>
@@ -346,18 +378,19 @@ export default function MobileMenu() {
                     <li>
                       <a
                         href="#sub-product-three"
-                        className={`sub-nav-link collapsed ${[...productFeatures].some(
-                          (elm) =>
-                            elm.href.split("/")[1] == pathname.split("/")[1]
-                        )
-                          ? "active"
-                          : ""
-                          } `}
+                        className={`sub-nav-link collapsed ${
+                          [...productFeatures].some(
+                            (elm) =>
+                              elm.href.split("/")[1] == pathname.split("/")[1]
+                          )
+                            ? "active"
+                            : ""
+                        } `}
                         data-bs-toggle="collapse"
                         aria-expanded="true"
                         aria-controls="sub-product-three"
                       >
-                        <span> </span>
+                        <span>Products Features</span>
                         <span className="btn-open-sub" />
                       </a>
                       <div id="sub-product-three" className="collapse">
@@ -366,11 +399,12 @@ export default function MobileMenu() {
                             <li key={i}>
                               <Link
                                 href={link.href}
-                                className={`sub-nav-link ${pathname.split("/")[1] ==
+                                className={`sub-nav-link ${
+                                  pathname.split("/")[1] ==
                                   link.href.split("/")[1]
-                                  ? "active"
-                                  : ""
-                                  } `}
+                                    ? "active"
+                                    : ""
+                                } `}
                               >
                                 {link.name}
                               </Link>
@@ -385,17 +419,18 @@ export default function MobileMenu() {
               <li className="nav-mb-item">
                 <a
                   href="#dropdown-menu-four"
-                  className={`collapsed mb-menu-link ${[...blogLinks].some(
-                    (elm) => elm.href.split("/")[1] == pathname.split("/")[1]
-                  )
-                    ? "active"
-                    : ""
-                    } `}
+                  className={`collapsed mb-menu-link ${
+                    [...blogLinks].some(
+                      (elm) => elm.href.split("/")[1] == pathname.split("/")[1]
+                    )
+                      ? "active"
+                      : ""
+                  } `}
                   data-bs-toggle="collapse"
                   aria-expanded="true"
                   aria-controls="dropdown-menu-four"
                 >
-                  <span>Beds</span>
+                  <span>Blog</span>
                   <span className="btn-open-sub" />
                 </a>
                 <div id="dropdown-menu-four" className="collapse">
@@ -404,10 +439,11 @@ export default function MobileMenu() {
                       <li key={i}>
                         <Link
                           href={link.href}
-                          className={`sub-nav-link ${pathname.split("/")[1] == link.href.split("/")[1]
-                            ? "active"
-                            : ""
-                            } `}
+                          className={`sub-nav-link ${
+                            pathname.split("/")[1] == link.href.split("/")[1]
+                              ? "active"
+                              : ""
+                          } `}
                         >
                           {link.name}
                         </Link>
@@ -419,17 +455,18 @@ export default function MobileMenu() {
               <li className="nav-mb-item">
                 <a
                   href="#dropdown-menu-five"
-                  className={`collapsed mb-menu-link ${[...otherPageLinks].some(
-                    (elm) => elm.href.split("/")[1] == pathname.split("/")[1]
-                  )
-                    ? "active"
-                    : ""
-                    } `}
+                  className={`collapsed mb-menu-link ${
+                    [...otherPageLinks].some(
+                      (elm) => elm.href.split("/")[1] == pathname.split("/")[1]
+                    )
+                      ? "active"
+                      : ""
+                  } `}
                   data-bs-toggle="collapse"
                   aria-expanded="true"
                   aria-controls="dropdown-menu-five"
                 >
-                  <span>Otto</span>
+                  <span>Pages</span>
                   <span className="btn-open-sub" />
                 </a>
                 <div id="dropdown-menu-five" className="collapse">
@@ -438,10 +475,11 @@ export default function MobileMenu() {
                       <li key={i}>
                         <Link
                           href={link.href}
-                          className={`sub-nav-link ${pathname.split("/")[1] == link.href.split("/")[1]
-                            ? "active"
-                            : ""
-                            } `}
+                          className={`sub-nav-link ${
+                            pathname.split("/")[1] == link.href.split("/")[1]
+                              ? "active"
+                              : ""
+                          } `}
                         >
                           {link.name}
                         </Link>
@@ -450,7 +488,14 @@ export default function MobileMenu() {
                   </ul>
                 </div>
               </li>
-
+              <li className="nav-mb-item">
+                <a
+                  href="https://themeforest.net/user/themesflat"
+                  className="mb-menu-link"
+                >
+                  Buy Theme
+                </a>
+              </li>
             </ul>
           </div>
           <div className="mb-other-content">
@@ -508,25 +553,24 @@ export default function MobileMenu() {
             </div>
             <div className="mb-contact">
               <p className="text-caption-1">
-                M-57, DLF, Gurugram - 122008
+                549 Oak St.Crystal Lake, IL 60014
               </p>
               <Link
                 href={`/contact`}
                 className="tf-btn-default text-btn-uppercase"
               >
-
+                GET DIRECTION
                 <i className="icon-arrowUpRight" />
               </Link>
             </div>
             <ul className="mb-info">
               <li>
                 <i className="icon icon-mail" />
-                <p>
-                  info@ekanchair.com  </p>
+                <p>themesflat@gmail.com</p>
               </li>
               <li>
                 <i className="icon icon-phone" />
-                <p>+91 88006 16363</p>
+                <p>315-666-6688</p>
               </li>
             </ul>
           </div>

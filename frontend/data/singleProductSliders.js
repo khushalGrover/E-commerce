@@ -10,15 +10,15 @@ export const slides = [
   {
     id: 2,
     color: "gray",
-    src: "/images/products/womens/women-1.jpeg",
+    src: "/images/products/womens/women-1.jpg",
     alt: "",
-    width: 800,
+    width: 600,
     height: 800,
   },
   {
     id: 3,
     color: "gray",
-    src: "/images/products/womens/women-2.png",
+    src: "/images/products/womens/women-2.jpg",
     alt: "",
     width: 600,
     height: 800,
@@ -26,7 +26,7 @@ export const slides = [
   {
     id: 4,
     color: "gray",
-    src: "/images/products/womens/women-5.png",
+    src: "/images/products/womens/women-5.jpg",
     alt: "",
     width: 600,
     height: 800,
@@ -144,7 +144,7 @@ export const slides3 = [
   {
     id: 4,
     color: "gray",
-    src: "/images/products/womens/women-5.png",
+    src: "/images/products/womens/women-5.jpg",
     alt: "",
     width: 600,
     height: 800,
@@ -186,7 +186,7 @@ export const slides3 = [
     color: "green",
     src: "/images/products/womens/women-19.jpg",
     alt: "",
-    width: 800,
+    width: 600,
     height: 800,
   },
   {

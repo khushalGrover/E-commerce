@@ -1,21 +1,21 @@
 export const products = [
   {
     id: 1,
-    title: "Product Name",
+    title: "V-neck cotton T-shirt",
     price: 59.99,
-    imgSrc: "/images/products/womens/women-19.jpeg",
-    imgHover: "/images/products/womens/women-20.png",
+    imgSrc: "/images/products/womens/women-19.jpg",
+    imgHover: "/images/products/womens/women-20.jpg",
     isOnisOnSale: false,
     filterBrands: ["Nike", "Louis Vuitton", "Zalando", "Adidas"],
     inStock: true,
     filterColor: ["Beige", "Orange", "Green", "Black", "Purple", "Dark Blue"],
-    filterSizes: ["1-seater", "2-seater", "XL", "2XL", "3XL"],
+    filterSizes: ["XS", "L", "XL", "2XL", "3XL"],
     tabFilterOptions2: ["New Arrivals", "On Sale"],
     tabFilterOptions: ["Bottoms", "Skirts", "Dresses", "Sale"],
   },
   {
     id: 2,
-    title: "Product Name",
+    title: "Polarized sunglasses",
     price: 79.99,
     oldPrice: 98.0,
     hotSale: true,
@@ -42,7 +42,7 @@ export const products = [
   },
   {
     id: 3,
-    title: "Product Name",
+    title: "Ramie shirt with pockets",
     price: 89.99,
     oldPrice: 98.0,
     imgSrc: "/images/products/womens/women-29.jpg",
@@ -78,18 +78,18 @@ export const products = [
   },
   {
     id: 4,
-    title: "Product Name",
+    title: "Ribbed cotton-blend top",
     price: 69.99,
-    imgSrc: "/images/products/womens/women-1.jpeg",
-    imgHover: "/images/products/womens/women-2.png",
+    imgSrc: "/images/products/womens/women-1.jpg",
+    imgHover: "/images/products/womens/women-2.jpg",
     colors: [
       {
         bgColor: "bg-dark-grey",
-        imgSrc: "/images/products/womens/women-1.jpeg",
+        imgSrc: "/images/products/womens/women-1.jpg",
       },
       {
         bgColor: "bg-light-pink",
-        imgSrc: "/images/products/womens/women-2.png",
+        imgSrc: "/images/products/womens/women-2.jpg",
       },
       {
         bgColor: "bg-dark-grey-2",
@@ -556,14 +556,14 @@ export const products2 = [
   },
   {
     id: 12,
-    imgSrc: "/images/gallery/gallery-4.webp",
+    imgSrc: "/images/gallery/gallery-4.jpg",
     price: 69.99,
     delay: ".4s",
     title: "Contrast trim top",
   },
   {
     id: 13,
-    imgSrc: "/images/gallery/gallery-5.webp",
+    imgSrc: "/images/gallery/gallery-5.jpg",
     price: 69.99,
     delay: ".5s",
     title: "Contrast trim top",
@@ -960,7 +960,7 @@ export const products12 = [
     id: 51,
     imgSrc: "/images/products/furniture/furniture1.jpg",
     imgHover: "/images/products/furniture/furniture3.jpg",
-    title: "Poduct Name ",
+    title: "Salamanca dusty rose Leeds fabric",
     oldPrice: 98.0,
     price: 79.99,
     colors: [
@@ -978,7 +978,7 @@ export const products12 = [
   },
   {
     id: 52,
-    title: "Poduct Name",
+    title: "Stockholm Oakwood Fabric Back",
     hotSale: true,
     isOnisOnSale: true,
     salePercentage: "25%",
@@ -1002,7 +1002,7 @@ export const products12 = [
     id: 53,
     title: "Product Name",
     addToCart: "Quick Add",
-
+    sizes: ["S", "M", "L", "XL"],
     countdown: 1007500,
     imgSrc: "/images/products/furniture/furniture32.jpg",
     imgHover: "/images/products/furniture/furniture33.jpg",
@@ -1022,7 +1022,7 @@ export const products12 = [
   },
   {
     id: 54,
-    title: "Poduct Name",
+    title: "Ribbed cotton-blend top",
     price: 69.99,
     imgSrc: "/images/products/furniture/furniture17.jpg",
     imgHover: "/images/products/furniture/furniture18.jpg",
@@ -1046,7 +1046,7 @@ export const products12 = [
     id: 55,
     imgSrc: "/images/products/furniture/furniture21.jpg",
     imgHover: "/images/products/furniture/furniture23.jpg",
-    title: "Poduct Name",
+    title: "Oslo Beechwood High Stool",
     price: 39.99,
     colors: [
       {
@@ -1066,9 +1066,9 @@ export const products12 = [
     id: 56,
     imgSrc: "/images/products/furniture/furniture13.jpg",
     imgHover: "/images/products/furniture/furniture14.jpg",
-    title: "Poduct Name",
+    title: "Florence Ashwood Strata",
     price: 79.99,
-
+    sizes: ["S", "M", "L", "XL"],
     colors: [
       {
         bgColor: "bg-light-pink",
@@ -1086,9 +1086,10 @@ export const products12 = [
     id: 57,
     imgSrc: "/images/products/furniture/furniture29.jpg",
     imgHover: "/images/products/furniture/furniture31.jpg",
-    title: "Poduct Name",
+    title: "Glistening Wave Glass Pendant",
     price: 129.99,
     oldPrice: 98.0,
+    sizes: ["S", "M", "L", "XL"],
     isOnSale: true,
     colors: [
       {
@@ -1106,8 +1107,9 @@ export const products12 = [
     id: 58,
     imgSrc: "/images/products/furniture/furniture40.jpg",
     imgHover: "/images/products/furniture/furniture41.jpg",
-    title: "Poduct Name",
+    title: "Rustic Elegance Vintage Glass Flower",
     price: 219.99,
+    sizes: ["S", "M", "L", "XL"],
     isOnSale: true,
     colors: [
       {
@@ -1117,25 +1119,6 @@ export const products12 = [
       {
         bgColor: "bg-main",
         imgSrc: "/images/products/furniture/furniture42.jpg",
-      },
-    ],
-    tabFilterOptions: ["New Arrivals", "Best Seller", "On Sale"],
-  },
-  {
-    id: 58,
-    imgSrc: "/images/products/furniture/bed7.1.jpg",
-    imgHover: "/images/products/furniture/bed7.2.jpg",
-    title: "Poduct Name",
-    price: 219.99,
-    isOnSale: true,
-    colors: [
-      {
-        bgColor: "bg-grey",
-        imgSrc: "/images/products/furniture/bed7.1.jpg",
-      },
-      {
-        bgColor: "bg-main",
-        imgSrc: "/images/products/furniture/bed7.2.jpg",
       },
     ],
     tabFilterOptions: ["New Arrivals", "Best Seller", "On Sale"],
@@ -1151,7 +1134,7 @@ export const testimonialsWithProduct2 = [
       "Stylish and high-quality glass vase. Its elegant design and premium finish make it a perfect choice for any flower display. Highly recommended!",
     author: "Sybil Sharp",
     avatarSrc: "/images/products/furniture/furniture32.jpg",
-    title: "Poduct Name",
+    title: "Enchanted Garden Handcrafted",
     price: 60.0,
     wowDelay: "0s",
   },
@@ -1163,7 +1146,7 @@ export const testimonialsWithProduct2 = [
       "Stylish and high-quality glass vase. Its elegant design and premium finish make it a perfect choice for any flower display. Highly recommended!",
     author: "Mark G.",
     avatarSrc: "/images/products/furniture/furniture9.jpg",
-    title: "CPoduct Name",
+    title: "Copenhagen Beechwood Artisan",
     price: 60.0,
     wowDelay: "0.1s",
   },
@@ -1175,7 +1158,7 @@ export const testimonialsWithProduct2 = [
       "Stylish and high-quality glass vase. Its elegant design and premium finish make it a perfect choice for any flower display. Highly recommended!",
     author: "Sybil Sharp",
     avatarSrc: "/images/products/furniture/furniture1.jpg",
-    title: "Poduct Name",
+    title: "Salamanca dusty rose Leeds",
     price: 60.0,
     wowDelay: "0.2s",
   },
@@ -1190,7 +1173,7 @@ export const testimonialsWithProduct3 = [
       "Stylish and high-quality glass vase. Its elegant design and premium finish make it a perfect choice for any flower display. Highly recommended!",
     author: "Sybil Sharp",
     avatarSrc: "/images/products/furniture/furniture34.jpg",
-    title: "Poduct Name",
+    title: "Classic Grace Premium Glass",
     price: 60.0,
   },
   {
@@ -1201,7 +1184,7 @@ export const testimonialsWithProduct3 = [
       "Stylish and high-quality glass vase. Its elegant design and premium finish make it a perfect choice for any flower display. Highly recommended!",
     author: "Mark G.",
     avatarSrc: "/images/products/furniture/furniture37.jpg",
-    title: "Poduct Name",
+    title: "Serene Garden Premium Porcelain",
     price: 60.0,
   },
   {
@@ -1212,7 +1195,7 @@ export const testimonialsWithProduct3 = [
       "Stylish and high-quality glass vase. Its elegant design and premium finish make it a perfect choice for any flower display. Highly recommended!",
     author: "Sybil Sharp",
     avatarSrc: "/images/products/furniture/furniture34.jpg",
-    title: "Poduct Name",
+    title: "Classic Grace Premium Glass",
     price: 60.0,
   },
 ];
@@ -3119,14 +3102,14 @@ export const products40 = [
 export const products41 = [
   {
     id: 228,
-    imgSrc: "/images/products/womens/women-1.jpeg",
+    imgSrc: "/images/products/womens/women-1.jpg",
     alt: "",
     title: "Belt wrap dress",
     price: 59.99,
   },
   {
     id: 229,
-    imgSrc: "/images/products/womens/women-2.png",
+    imgSrc: "/images/products/womens/women-2.jpg",
     alt: "",
     title: "Double-button coat",
     price: 59.99,
@@ -3147,7 +3130,7 @@ export const products41 = [
   },
   {
     id: 232,
-    imgSrc: "/images/products/womens/women-5.png",
+    imgSrc: "/images/products/womens/women-5.jpg",
     alt: "",
     title: "Belt wrap dress",
     price: 59.99,

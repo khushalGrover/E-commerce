@@ -67,13 +67,13 @@ export default function Details1FullWidth({ product }) {
                   <div className="tf-product-info-price">
                     <h5 className="price-on-sale font-2">
                       {" "}
-                      ₹{product.price.toFixed(2)}
+                      ${product.price.toFixed(2)}
                     </h5>
                     {product.oldPrice ? (
                       <>
                         <div className="compare-at-price font-2">
                           {" "}
-                          ₹{product.oldPrice.toFixed(2)}
+                          ${product.oldPrice.toFixed(2)}
                         </div>
                         <div className="badges-on-sale text-btn-uppercase">
                           -25%
@@ -133,7 +133,7 @@ export default function Details1FullWidth({ product }) {
                           : "Add to cart -"}
                       </span>
                       <span className="tf-qty-price total-price">
-                        ₹
+                        $
                         {isAddedToCartProducts(product.id)
                           ? (
                               product.price *
@@ -213,7 +213,7 @@ export default function Details1FullWidth({ product }) {
                     </div>
                     <p className="text-caption-1">
                       Estimated Delivery:&nbsp;&nbsp;<span>12-26 days</span>
-                      (International), <span>3-6 days</span> (India)
+                      (International), <span>3-6 days</span> (United States)
                     </p>
                   </div>
                   <div className="tf-product-info-return">
@@ -250,7 +250,8 @@ export default function Details1FullWidth({ product }) {
                           <p>Pickup available. Usually ready in 24 hours</p>
                         </div>
                         <div>
-                          <p>M-57, DLF, Gurugram - 122008</p>
+                          <p>766 Rosalinda Forges Suite 044,</p>
+                          <p>Gracielahaven, Oregon</p>
                         </div>
                       </div>
                     </div>

@@ -1,17 +1,11 @@
 export const categories = [
-  { name: "2 Seater Sofas", count: 15, active: false },
-  { name: "3 Seater Sofas", count: 32, active: false },
-  { name: "L Shape Sofas", count: 42, active: false },
-  {/*{ name: "Accent Chair", count: 65, active: true },
-  { name: "Lounge Chair", count: 13, active: false },
-  { name: "Coffee Tables", count: 52, active: false },
-  { name: "Console Tables", count: 14, active: false },
-   { name: "Cabinets", count: 65, active: true },
-    { name: "TV Units", count: 65, active: true },
-     { name: "Ottomans", count: 65, active: true },
-      { name: "Book Shelves", count: 65, active: true },
-       { name: "Bar Units", count: 65, active: true },
-        { name: "TV units", count: 65, active: true },*/}
+  { name: "Bags", count: 112, active: false },
+  { name: "Booking", count: 32, active: false },
+  { name: "Clothing", count: 42, active: false },
+  { name: "Women", count: 65, active: true },
+  { name: "Men", count: 13, active: false },
+  { name: "Shoes", count: 52, active: false },
+  { name: "Uncategorized", count: 14, active: false },
 ];
 
 export const sizes = ["XS", "S", "M", "L", "XL", "2XL", "3XL"];
@@ -36,10 +30,10 @@ export const availabilityOptions = [
 ];
 
 export const brands = [
-  { id: "brand", label: "brand", count: 112 },
-  { id: "brand", label: "Louis brand", count: 2 },
-  { id: "brand", label: "brand", count: 42 },
-  { id: "brand", label: "brand", count: 13 },
-  { id: "brand", label: "brand", count: 54 },
-  { id: "brand", label: "brand", count: 93 },
+  { id: "nike", label: "Nike", count: 112 },
+  { id: "LV", label: "Louis Vuitton", count: 2 },
+  { id: "hermes", label: "Hermes", count: 42 },
+  { id: "gucci", label: "Gucci", count: 13 },
+  { id: "zalando", label: "Zalando", count: 54 },
+  { id: "adidas", label: "Adidas", count: 93 },
 ];

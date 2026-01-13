@@ -1,7 +1,7 @@
 import Brands from "@/components/common/Brands";
 import Features2 from "@/components/common/Features2";
 import Footer1 from "@/components/footers/Footer1";
-import Header2 from "@/components/headers/Header2";
+import Header1 from "@/components/headers/Header1";
 import Link from "next/link";
 import Topbar6 from "@/components/headers/Topbar6";
 import About from "@/components/otherPages/About";
@@ -10,15 +10,15 @@ import Testimonials from "@/components/otherPages/Testimonials";
 import React from "react";
 
 export const metadata = {
-  title: "About Us || CURVE & COMFY",
-  description: "CURVE & COMFY",
+  title: "About Us || Modave - Multipurpose React Nextjs eCommerce Template",
+  description: "Modave - Multipurpose React Nextjs eCommerce Template",
 };
 
 export default function AboutUsPage() {
   return (
     <>
       <Topbar6 bgColor="bg-main" />
-      <Header2 />
+      <Header1 />
       <div
         className="page-title"
         style={{ backgroundImage: "url(/images/section/page-title.jpg)" }}

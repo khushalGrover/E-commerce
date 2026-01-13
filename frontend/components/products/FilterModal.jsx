@@ -2,7 +2,12 @@
 
 import {
   availabilityOptions,
+  brands,
+  categories,
+  colors,
+  sizes,
 } from "@/data/productFilterOptions";
+import { productMain } from "@/data/products";
 
 import RangeSlider from "react-range-slider-input";
 export default function FilterModal({ allProps }) {
@@ -21,7 +26,7 @@ export default function FilterModal({ allProps }) {
           <div className="widget-facet facet-categories">
             <h6 className="facet-title">Product Categories</h6>
             <ul className="facet-content">
-              {allProps.filterCategories?.map((category, index) => (
+              {categories.map((category, index) => (
                 <li key={index}>
                   <a href="#" className={`categories-item`}>
                     {category.name}{" "}
@@ -35,8 +40,8 @@ export default function FilterModal({ allProps }) {
             <h6 className="facet-title">Price</h6>
 
             <RangeSlider
-              min={0}
-              max={1000}
+              min={10}
+              max={450}
               value={allProps.price}
               onInput={(value) => allProps.setPrice(value)}
             />
@@ -66,19 +71,21 @@ export default function FilterModal({ allProps }) {
           <div className="widget-facet facet-size">
             <h6 className="facet-title">Size</h6>
             <div className="facet-size-box size-box">
-              {allProps.filterSizes?.map((size, index) => (
+              {sizes.map((size, index) => (
                 <span
                   key={index}
                   onClick={() => allProps.setSize(size)}
-                  className={`size-item size-check ${allProps.size === size ? "active" : ""
-                    }`}
+                  className={`size-item size-check ${
+                    allProps.size === size ? "active" : ""
+                  }`}
                 >
                   {size}
                 </span>
               ))}
               <span
-                className={`size-item size-check free-size ${allProps.size == "Free Size" ? "active" : ""
-                  } `}
+                className={`size-item size-check free-size ${
+                  allProps.size == "Free Size" ? "active" : ""
+                } `}
                 onClick={() => allProps.setSize("Free Size")}
               >
                 Free Size
@@ -88,14 +95,15 @@ export default function FilterModal({ allProps }) {
           <div className="widget-facet facet-color">
             <h6 className="facet-title">Colors</h6>
             <div className="facet-color-box">
-              {allProps.filterColors?.map((color, index) => (
+              {colors.map((color, index) => (
                 <div
                   onClick={() => allProps.setColor(color)}
                   key={index}
-                  className={`color-item color-check ${color.name == allProps.color?.name ? "active" : ""
-                    }`}
+                  className={`color-item color-check ${
+                    color == allProps.color ? "active" : ""
+                  }`}
                 >
-                  <span className={`color ${color.className}`} style={{ backgroundColor: color.name }} />
+                  <span className={`color ${color.className}`} />
                   {color.name}
                 </div>
               ))}
@@ -122,7 +130,7 @@ export default function FilterModal({ allProps }) {
                     <span className="count-stock">
                       (
                       {
-                        allProps.allProducts?.filter((el) => el.inStock == option.value)
+                        productMain.filter((el) => el.inStock == option.value)
                           .length
                       }
                       )
@@ -133,28 +141,28 @@ export default function FilterModal({ allProps }) {
             </div>
           </div>
           <div className="widget-facet facet-fieldset">
-            <h6 className="facet-title">Fabrics</h6>
+            <h6 className="facet-title">Brands</h6>
             <div className="box-fieldset-item">
-              {allProps.filterFabrics?.map((fabric, index) => (
+              {brands.map((brand, index) => (
                 <fieldset
                   key={index}
                   className="fieldset-item"
-                  onClick={() => allProps.setFabrics(fabric.label)}
+                  onClick={() => allProps.setBrands(brand.label)}
                 >
                   <input
                     type="checkbox"
-                    name="fabric"
+                    name="brand"
                     className="tf-check"
                     readOnly
-                    checked={allProps.fabrics.includes(fabric.label)}
+                    checked={allProps.brands.includes(brand.label)}
                   />
                   <label>
-                    {fabric.label}{" "}
+                    {brand.label}{" "}
                     <span className="count-brand">
                       (
                       {
-                        allProps.allProducts?.filter((el) =>
-                          el.filterFabrics.includes(fabric.label)
+                        productMain.filter((el) =>
+                          el.filterBrands.includes(brand.label)
                         ).length
                       }
                       )

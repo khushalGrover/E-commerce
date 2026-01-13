@@ -40,15 +40,15 @@ export default function FilterMeta({ allProps, productLength }) {
           ""
         )}
 
-        {allProps.fabrics.length ? (
+        {allProps.brands.length ? (
           <React.Fragment>
-            {allProps.fabrics.map((fabric, i) => (
+            {allProps.brands.map((brand, i) => (
               <span
                 key={i}
                 className="filter-tag"
-                onClick={() => allProps.removeFabric(fabric)}
+                onClick={() => allProps.removeBrand(brand)}
               >
-                {fabric}
+                {brand}
                 <span className="remove-tag icon-close" />
               </span>
             ))}
@@ -58,9 +58,9 @@ export default function FilterMeta({ allProps, productLength }) {
         )}
       </div>
       {allProps.availability != "All" ||
-        allProps.size != "All" ||
-        allProps.color != "All" ||
-        allProps.fabrics.length ? (
+      allProps.size != "All" ||
+      allProps.color != "All" ||
+      allProps.brands.length ? (
         <button
           id="remove-all"
           className="remove-all-filters text-btn-uppercase"

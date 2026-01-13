@@ -70,13 +70,13 @@ export default function Details2({ product }) {
                         <div className="tf-product-info-price">
                           <h5 className="price-on-sale font-2">
                             {" "}
-                            ₹{product.price.toFixed(2)}
+                            ${product.price.toFixed(2)}
                           </h5>
                           {product.oldPrice ? (
                             <>
                               <div className="compare-at-price font-2">
                                 {" "}
-                                ₹{product.oldPrice.toFixed(2)}
+                                ${product.oldPrice.toFixed(2)}
                               </div>
                               <div className="badges-on-sale text-btn-uppercase">
                                 -25%
@@ -139,7 +139,7 @@ export default function Details2({ product }) {
                                 : "Add to cart -"}
                             </span>
                             <span className="tf-qty-price total-price">
-                              ₹
+                              $
                               {isAddedToCartProducts(product.id)
                                 ? (
                                     product.price *
@@ -222,7 +222,8 @@ export default function Details2({ product }) {
                           <p className="text-caption-1">
                             Estimated Delivery:&nbsp;&nbsp;
                             <span>12-26 days</span>
-                            (International), <span>3-6 days</span> (India)
+                            (International), <span>3-6 days</span> (United
+                            States)
                           </p>
                         </div>
                         <div className="tf-product-info-return">

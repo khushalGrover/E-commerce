@@ -50,7 +50,7 @@ export default function Products({ parentClass = "flat-spacing-3 pt-0" }) {
                 ))}
               </div>
               <div className="sec-btn text-center">
-                <Link href={`/`} className="btn-line"> {/*shop-default-grid*/}
+                <Link href={`/shop-default-grid`} className="btn-line">
                   View All Products
                 </Link>
               </div>

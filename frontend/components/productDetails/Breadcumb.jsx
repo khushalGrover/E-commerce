@@ -15,12 +15,13 @@ export default function Breadcumb({ product }) {
             </Link>
 
             <i className="icon icon-arrRight" />
-            <span className="text text-caption-1">{product?.title}</span>
+            <span className="text text-caption-1">{product.title}</span>
           </div>
           <div className="tf-breadcrumb-prev-next">
             <Link
-              href={`/${pathname.split("/")[1]}/${product.id <= 1 ? 1 : product.id - 1
-                }`}
+              href={`/${pathname.split("/")[1]}/${
+                product.id <= 1 ? 1 : product.id - 1
+              }`}
               className="tf-breadcrumb-prev"
             >
               <i className="icon icon-arrLeft" />
@@ -29,8 +30,9 @@ export default function Breadcumb({ product }) {
               <i className="icon icon-squares-four" />
             </a>
             <Link
-              href={`/${pathname.split("/")[1]}/${product.id >= allProducts.length ? 1 : product.id + 1
-                }`}
+              href={`/${pathname.split("/")[1]}/${
+                product.id >= allProducts.length ? 1 : product.id + 1
+              }`}
               className="tf-breadcrumb-next"
             >
               <i className="icon icon-arrRight" />

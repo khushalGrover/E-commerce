@@ -70,13 +70,13 @@ export default function DetailsExternal({ product }) {
                       <div className="tf-product-info-price">
                         <h5 className="price-on-sale font-2">
                           {" "}
-                          ₹{product.price.toFixed(2)}
+                          ${product.price.toFixed(2)}
                         </h5>
                         {product.oldPrice ? (
                           <>
                             <div className="compare-at-price font-2">
                               {" "}
-                              ₹{product.oldPrice.toFixed(2)}
+                              ${product.oldPrice.toFixed(2)}
                             </div>
                             <div className="badges-on-sale text-btn-uppercase">
                               -25%
@@ -143,7 +143,7 @@ export default function DetailsExternal({ product }) {
                               fill="#181818"
                             />
                           </svg>
-                          Buy Theme On Amazon - ₹79.99
+                          Buy Theme On Amazon - $79.99
                         </a>
 
                         <a
@@ -214,7 +214,7 @@ export default function DetailsExternal({ product }) {
                         </div>
                         <p className="text-caption-1">
                           Estimated Delivery:&nbsp;&nbsp;<span>12-26 days</span>
-                          (International), <span>3-6 days</span> (India)
+                          (International), <span>3-6 days</span> (United States)
                         </p>
                       </div>
                       <div className="tf-product-info-return">
@@ -251,7 +251,8 @@ export default function DetailsExternal({ product }) {
                               <p>Pickup available. Usually ready in 24 hours</p>
                             </div>
                             <div>
-                              <p>M-57, DLF, Gurugram - 122008</p>
+                              <p>766 Rosalinda Forges Suite 044,</p>
+                              <p>Gracielahaven, Oregon</p>
                             </div>
                           </div>
                         </div>

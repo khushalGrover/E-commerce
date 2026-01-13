@@ -9,7 +9,7 @@ npm run dev
 # or
 yarn dev
 # or
-pnpm devwsdwsd egferges
+pnpm dev
 # or
 bun dev
 ```
